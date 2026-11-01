@@ -73,7 +73,7 @@ function Quote({ item: t, lone }) {
       </div>
       <blockquote
         className={`relative m-0 mt-4 font-display leading-[1.45] italic ${
-          featured ? 'text-[clamp(23px,2.4vw,32px)]' : 'text-[19px]'
+          featured ? 'text-[clamp(20px,2.1vw,28px)]' : 'text-[19px]'
         } ${empty ? 'text-mist' : 'text-cream'}`}
       >
         {paragraphs.map((text, n) => (

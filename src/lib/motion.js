@@ -28,7 +28,13 @@ function finishJump() {
     // hand-typed address with a broken % sequence, nothing to scroll to
   }
   const target = id && document.getElementById(id);
-  if (target && Math.abs(target.getBoundingClientRect().top) > 8) target.scrollIntoView();
+  if (!target) return;
+  // the section should end up just under the nav (that's the 84px scroll-padding in base.css), not right
+  // at the top of the screen. checking against 0 let a jump that overshot by a bit count as arrived
+  const rect = target.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const wanted = Math.min(pad, rect.top + window.scrollY);
+  if (Math.abs(rect.top - wanted) > 8) target.scrollIntoView();
 }
 
 export function loadMotion() {

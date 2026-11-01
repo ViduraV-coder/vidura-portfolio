@@ -11,7 +11,15 @@
 export const SHOW_TESTIMONIALS = true;
 
 export const TESTIMONIALS = [
-  { kind: 'client', quote: '', name: '', role: '', company: '' },
+  {
+    kind: 'client',
+    quote: `I am so pleased to have met Vidura. As a former owner of a design and technology company, I can confidently say that his combination of creative design and technical expertise is a rare find. He's incredibly thoughtful, meticulous and faultless when working to a brief, yet equally capable of introducing exceptional creative touches that help elevate the finished work.
+
+Vidura is generous with his time, genuinely committed to his clients' best interests and delivers at an impressive pace without compromising quality. His enthusiasm for continually learning and developing his skills is very evident. I have absolutely no hesitation in recommending Vidura; he is an absolute pleasure to work with.`,
+    name: 'Matthew Breakwell',
+    role: 'Client',
+    company: 'WillPower Alliance',
+  },
   {
     kind: 'colleague',
     quote: `I really appreciate how well you bring my UI/UX designs to life. You do an amazing job turning my designs into fully functional, responsive interfaces while making sure the animations and interactions feel just right.

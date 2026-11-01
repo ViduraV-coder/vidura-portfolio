@@ -16,7 +16,7 @@ Live at <https://viduvish.dev>
   underline in the heading draws itself and the green dot in the badge pulses
 - About: a short intro with an animated portrait
 - Work: six projects with real screenshots that scroll on hover, a list of what I delivered on
-  each, a few numbers from my CV, and quotes from two people I've worked with
+  each, a few numbers from my CV, a client quote and quotes from two colleagues
 - Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
   integrations)
 - Journey: study and work as a timeline that draws itself as you scroll
@@ -93,9 +93,9 @@ src/
 - Screenshots: `src/assets/shots/<slug>.webp`, named after the project's slug in `work.js`
   (`st-anthonys`, `purehydro`, `fletching`, `imedra`, `natyadarshitha`, `willpower`). Use the whole
   home page as one tall picture, about 1440px wide. The card scrolls through it on hover.
-- Testimonials: `src/data/testimonials.js`. Two colleague quotes are in. The client slot is empty
-  and stays hidden until it has a quote and a name. Set `SHOW_TESTIMONIALS` to `false` to hide the
-  whole section.
+- Testimonials: `src/data/testimonials.js`. The client quote (Matthew Breakwell, WillPower Alliance)
+  is the big full-width card on top and two colleague quotes sit under it. A card with no quote or
+  name stays hidden. Set `SHOW_TESTIMONIALS` to `false` to hide the whole section.
 - CV: replace `public/Vidura-Gam-Hewage-CV.pdf` with a file of the same name
 - Accent colour: one variable at the top of `src/styles/base.css`
 - Domain: the addresses in `index.html`, `public/robots.txt` and `public/sitemap.xml` point at
@@ -129,9 +129,10 @@ policy.
 
 ## Test results
 
-Measured on 20 October 2026 against the production build, served with gzip and the headers from
-`public/_headers`. These are lab numbers from a cloud sandbox, so use them as a guide. Real devices
-and networks will differ.
+Lighthouse and the download sizes were measured on 20 October 2026 against the production build,
+served with gzip and the headers from `public/_headers`. The behaviour, accessibility and contrast
+checks were run again on 1 November 2026 after the client quote went in. These are lab numbers from
+a cloud sandbox, so use them as a guide. Real devices and networks will differ.
 
 ### Lighthouse 13.5.0 (median of 3 runs, first load)
 
@@ -186,7 +187,7 @@ Lighthouse counts them), and about 0.75 MB and 1.1 MB of that is painted images.
 - Contrast: I measured text over the painted scenes pixel by pixel at widths from 320 to 1440px,
   with reduced motion on. Everything clears 4.5:1 at 1440, 1000, 834, 390 and 360px. The misses are
   small: the CMS card tagline at 720px while a lantern floats behind it, the "Say hello" label at
-  about 4:1 at 720px, and one arrow icon at 320px.
+  4.1 to 4.5:1 between 720 and 1000px, and one arrow icon at 320px.
 - Headings and landmarks: one `h1`, no skipped levels, a `main`, a labelled `nav` and a `footer`.
   There are no forms on the site.
 - Not tested with a screen reader or in real Safari and Firefox yet, only in Chromium.
@@ -197,7 +198,9 @@ Lighthouse counts them), and about 0.75 MB and 1.1 MB of that is painted images.
   Cloudflare beacon), Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options,
   Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy. The free `*.pages.dev`
   addresses are marked `noindex`.
-- Dependencies: `npm audit` reports 0 vulnerabilities.
+- Dependencies: `npm audit --omit=dev` reports 0 vulnerabilities for everything that ships. A plain
+  `npm audit` currently lists a moderate `minimatch` advisory inside ESLint. That's dev tooling and
+  never reaches the site.
 - Secrets and personal data: I scanned the source and the build for keys, tokens, phone numbers and
   personal email addresses and found nothing. The two environment variables are public by design.
 - Inputs: there are no forms, logins or server. The email draft behind the call button is encoded,
