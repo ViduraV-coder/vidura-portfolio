@@ -16,8 +16,11 @@ const shot = (slug) => {
 //   delivered  short list of what was built, shown under the description
 //   result     a figure the client has confirmed, e.g. 'Enquiries up 40% in 3 months'. leave it out
 //              until there is one, the card adds a "Result" line by itself when it is filled in
+//   wip        what is still being built, e.g. 'Community forum and events to come'. adds a "Work in
+//              progress" marker to the card, leave it out once the site is finished
 // wide screens use a 12-column grid and `span` is how many columns a card takes: two cards share a row
-// (7 + 5 or 5 + 7) or one takes all 12. under ~970px it is one column
+// (7 + 5 or 5 + 7) or one takes all 12. at 1000px and narrower the cards become one row you swipe through,
+// so adding a project does not make the page any longer there
 export const PROJECTS = [
   {
     n: '01',
@@ -132,13 +135,14 @@ export const PROJECTS = [
     title: 'WillPower Alliance',
     domain: 'willpoweralliance.co.uk',
     url: 'https://willpoweralliance.co.uk',
-    desc: 'A responsive site for a BBC Broadcasting House event on Power of Attorney abuse.',
+    desc: 'Began as the site for a BBC Broadcasting House event, now rebuilt as a community site for people affected by power of attorney abuse.',
     delivered: [
-      'Live countdown to the event',
-      'Full-day agenda, speaker and breakout pages',
-      'Free ticket booking form',
+      'Two ways in: the survey or sharing your story',
+      'Contact form with a consent step and a thank-you page',
+      'Plain-English privacy policy and a custom 404',
     ],
     result: null,
+    wip: 'Community forum and events to come',
     tags: ['Framer', 'Custom React components'],
     backdrop: IMG.workWillpower,
     backdropPosition: '50% 100%',

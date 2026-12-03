@@ -130,7 +130,9 @@
 
 #work {
   position: relative;
-  padding: 100px clamp(20px, 6.7vw, 96px) 170px;
+  /* the side padding, also what the card row on tablets and phones bleeds out by */
+  --gx: clamp(20px, 6.7vw, 96px);
+  padding: 100px var(--gx) 170px;
 }
 
 #toolkit {

@@ -16,7 +16,9 @@ Live at <https://viduvish.dev>
   underline in the heading draws itself and the green dot in the badge pulses
 - About: a short intro with an animated portrait
 - Work: six projects with real screenshots that scroll on hover, a list of what I delivered on
-  each, a few numbers from my CV, a client quote and quotes from two colleagues
+  each, a few numbers from my CV, a client quote and quotes from two colleagues. On tablets and
+  phones (1000px and narrower) the projects become one row you swipe through, with arrows and a
+  counter, so the page doesn't get longer as I add more
 - Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
   integrations)
 - Journey: study and work as a timeline that draws itself as you scroll
@@ -89,6 +91,8 @@ src/
 - Text, links, email, booking page: `src/data/site.js`
 - Projects: `src/data/work.js`. Each one has a `delivered` list and a `result` slot. Leave `result`
   as `null` until a client confirms a number, then put in a short line like `'Orders up 40%'`.
+  A site that is still being built can have a `wip` line (WillPower Alliance has one), which adds a
+  "Work in progress" marker to its card. Delete the line once the site is finished.
 - Numbers under the projects: `src/data/results.js` (right now these are the figures from my CV)
 - Screenshots: `src/assets/shots/<slug>.webp`, named after the project's slug in `work.js`
   (`st-anthonys`, `purehydro`, `fletching`, `imedra`, `natyadarshitha`, `willpower`). Use the whole
@@ -131,7 +135,9 @@ policy.
 
 Lighthouse and the download sizes were measured on 20 October 2026 against the production build,
 served with gzip and the headers from `public/_headers`. The behaviour, accessibility and contrast
-checks were run again on 1 November 2026 after the client quote went in. These are lab numbers from
+checks were run again on 1 November 2026 after the client quote went in. The work slider and the
+new card text were checked on 3 December 2026 (axe, keyboard, swipe, contrast, no sideways scroll
+from 320 to 1920px). These are lab numbers from
 a cloud sandbox, so use them as a guide. Real devices and networks will differ.
 
 ### Lighthouse 13.5.0 (median of 3 runs, first load)

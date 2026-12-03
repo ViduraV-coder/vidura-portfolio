@@ -22,6 +22,11 @@ const FX = {
 const SPAN = { 5: 'col-span-5', 7: 'col-span-7', 12: 'col-span-12' };
 const HEIGHT = { 540: 'h-[540px]', 680: 'h-[680px]' };
 
+// at 1000px and narrower the cards are slides in one row (Work.jsx). each takes most of the row so the next
+// one peeks in from the right, and snaps into place when you let go
+const SLIDE =
+  'max-tab:w-[min(78%,620px)] max-tab:flex-none max-tab:snap-start max-tab:snap-always max-ph:w-[max(260px,calc(100%-24px))]';
+
 // three layouts: "card" is the tall one (picture on top, words at the bottom), "wide" is a banner with the
 // browser on the right, "flip" has it on the left. when the grid is too narrow for two cards (container
 // query, ~968px) everything stacks: browser, then words. wide banners also stack below max-lap (1180px)
@@ -62,7 +67,7 @@ const STACKED_TEXT = {
 };
 STACKED_TEXT.flip = STACKED_TEXT.wide;
 
-export default function WorkCard({ project: p }) {
+export default function WorkCard({ project: p, slide }) {
   const lean = useLean();
   const preview = useScrollPreview();
   const Fx = FX[p.slug];
@@ -72,7 +77,12 @@ export default function WorkCard({ project: p }) {
   return (
     <article
       data-reveal
-      className={`wcard group/card relative isolate overflow-hidden rounded-[32px] shadow-[0_30px_60px_-28px_rgba(0,0,0,0.9)] ${SPAN[p.span]} ${HEIGHT[p.height]} ${layout.box}`}
+      className={`wcard group/card relative isolate overflow-hidden rounded-[32px] shadow-[0_30px_60px_-28px_rgba(0,0,0,0.9)] ${SPAN[p.span]} ${HEIGHT[p.height]} ${SLIDE} ${layout.box}`}
+      // only while the cards are a slider, the grid on a laptop is not a carousel
+      {...(slide && {
+        'aria-roledescription': 'slide',
+        'aria-label': `${slide.n} of ${slide.total}: ${p.title}`,
+      })}
       {...lean}
       {...preview}
     >
@@ -101,7 +111,10 @@ export default function WorkCard({ project: p }) {
         ↗
       </span>
 
-      <div className={`absolute max-ph:p-[26px_24px_28px]! ${layout.text} ${STACKED_TEXT[kind]}`}>
+      {/* grow and start: slides in a row are as tall as the tallest, so the shaded text block runs to the bottom */}
+      <div
+        className={`absolute max-tab:flex max-tab:grow max-tab:flex-col max-tab:justify-start max-ph:p-[26px_24px_28px]! ${layout.text} ${STACKED_TEXT[kind]}`}
+      >
         {/* tighter tracking on phones so the long domain and its arrow fit on one line */}
         <div className="font-mono text-[13px] tracking-[0.14em] text-honey [text-shadow:0_1px_8px_rgba(5,8,24,0.85)] max-ph:text-[12px] max-ph:tracking-[0.06em] max-xxs:text-[11px] max-xxs:tracking-[0.03em]">
           {p.n} &nbsp;·&nbsp; {p.domain} ↗
@@ -124,6 +137,23 @@ export default function WorkCard({ project: p }) {
             ))}
           </ul>
         )}
+        {/* a site that is still being built, set in data/work.js */}
+        {p.wip && (
+          <div
+            className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[12px] leading-[1.55] ${layout.delivered}`}
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-[rgba(255,194,94,0.75)] bg-[rgba(255,194,94,0.12)] px-3 py-[3px] text-honey">
+              <span className="relative size-2" aria-hidden="true">
+                <span className="absolute inset-0 animate-[dotPing_1.9s_cubic-bezier(0,0,0.2,1)_infinite] rounded-full bg-amber" />
+                <span className="relative block size-2 rounded-full bg-amber" />
+              </span>
+              Work in progress
+            </span>
+            <span className="text-[rgba(243,233,210,0.85)] [text-shadow:0_1px_8px_rgba(5,8,24,0.85)]">
+              {p.wip}
+            </span>
+          </div>
+        )}
         {/* appears once a real figure is added in data/work.js */}
         {p.result && (
           <div className="mt-3 inline-flex items-center gap-2 self-start rounded-full border border-[rgba(255,194,94,0.6)] bg-[rgba(255,194,94,0.12)] px-3 py-1 font-mono text-[12px] text-honey">
@@ -131,7 +161,8 @@ export default function WorkCard({ project: p }) {
             {p.result}
           </div>
         )}
-        <div className={`flex flex-wrap gap-2 ${layout.tags}`}>
+        {/* in the slider the tags sit at the bottom, so cards of different lengths still line up */}
+        <div className={`flex flex-wrap gap-2 max-tab:mt-auto max-tab:pt-4 ${layout.tags}`}>
           {p.tags.map((tag) => (
             <span
               className="rounded-full border border-[rgba(243,233,210,0.5)] px-3 py-[5px] font-mono text-[12px] text-cream"
