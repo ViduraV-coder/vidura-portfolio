@@ -1,4 +1,4 @@
-// figures from my CV (Tetrad Global, Squarcle). add a result per project in work.js as clients
+// figures from my CV (Tetrad Global, Squarecle). add a result per project in work.js as clients
 // confirm them, and edit these tiles whenever
 export const RESULTS = [
   {
@@ -6,7 +6,7 @@ export const RESULTS = [
     label: 'faster load time after bug fixing and tuning',
     where: 'Tetrad Global, 2024 - 26',
   },
-  { value: '20%', label: 'better site structure and performance', where: 'Squarcle, 2021 - 23' },
+  { value: '20%', label: 'better site structure and performance', where: 'Squarecle, 2021 - 23' },
   {
     value: '6',
     label: 'client sites and web apps launched end to end',

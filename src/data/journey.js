@@ -9,7 +9,7 @@ export const JOURNEY = [
   {
     years: '2021 - 2023',
     title: 'Web Developer',
-    org: 'Squarcle, Sri Lanka',
+    org: 'Squarecle, Sri Lanka',
     text: 'Built and maintained client sites in Next.js and JavaScript, customised WordPress and PHP themes, and fixed production issues, lifting site structure and performance by 20%. Alongside, I ran my own IT repair business.',
   },
   {

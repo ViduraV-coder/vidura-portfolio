@@ -27,7 +27,7 @@ Vidura is generous with his time, genuinely committed to his clients' best inter
 It's great to see how you combine your technical skills with an understanding of the design itself. Working with you has been a great experience, and I'm genuinely impressed with the quality of your work.`,
     name: 'Hashen Tharindu',
     role: 'Graphic Designer, UI/UX',
-    company: 'Squarcle',
+    company: 'Squarecle',
   },
   {
     kind: 'colleague',
