@@ -145,6 +145,11 @@
   padding: 130px clamp(20px, 6.7vw, 96px) 130px;
 }
 
+#charities {
+  position: relative;
+  padding: 50px clamp(20px, 6.7vw, 96px) 150px;
+}
+
 #contact {
   position: relative;
   min-height: 920px;

@@ -22,6 +22,8 @@ Live at <https://viduvish.dev>
 - Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
   integrations)
 - Journey: study and work as a timeline that draws itself as you scroll
+- Good causes: charities and community groups get a much lower rate. Three short steps and two
+  buttons, one to book a call and one that opens an email already set up for a charity enquiry
 - Contact: book a call, copy my email, GitHub, LinkedIn and the CV
 
 There's also a custom 404 page, `robots.txt`, `sitemap.xml`, a link preview image, structured data

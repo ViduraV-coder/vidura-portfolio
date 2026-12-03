@@ -41,6 +41,19 @@ Rough timeline:
 Good times for me (UK time):
 `;
 
+const CHARITY_SUBJECT = 'Website for our charity or community group';
+const CHARITY_BODY = `Hi Vidura,
+
+We're a charity or community group and we'd like to talk about a website.
+
+About us:
+What the site needs to do:
+Rough timeline:
+`;
+
+// the "email about your group" button in the charities section, pre-filled so the first email already says who it is
+export const CHARITY_MAIL = `mailto:${SITE.email}?subject=${encodeURIComponent(CHARITY_SUBJECT)}&body=${encodeURIComponent(CHARITY_BODY)}`;
+
 // where every "Book a 15-minute call" button points
 export const BOOK_CALL = SITE.booking
   ? { href: SITE.booking, external: true }
@@ -54,6 +67,7 @@ export const NAV = [
   { href: '#about', label: 'About' },
   { href: '#toolkit', label: 'Toolkit' },
   { href: '#journey', label: 'Journey' },
+  { href: '#charities', label: 'Charities' },
 ];
 
 export const NAV_CTA = { href: '#contact', label: "Let's talk" };
@@ -81,7 +95,8 @@ export const CHAPTERS = {
   work: { eyebrow: '02 - SELECTED WORK' },
   toolkit: { eyebrow: '03 - TOOLKIT' },
   journey: { eyebrow: '04 - JOURNEY' },
-  contact: { eyebrow: '05 - SAY HELLO' },
+  charities: { eyebrow: '05 - GOOD CAUSES' },
+  contact: { eyebrow: '06 - SAY HELLO' },
 };
 
 export const COPY = {
@@ -95,6 +110,25 @@ export const COPY = {
   journey: {
     caption: 'The long road. Quiet, a bit lonely, and worth it.',
     next: 'Next chapter: your project?',
+  },
+  charities: {
+    caption: 'A lamp left on in the village hall window.',
+    lead: "I build websites for charities and community groups, and I charge them much less than I would a business. If that's you, tell me what you need and I'll send you a reduced quote.",
+    steps: [
+      {
+        title: 'Tell me about your group',
+        text: "Who you are, what the site needs to do and when you'd like it.",
+      },
+      {
+        title: 'I send a reduced quote',
+        text: 'Charities and community groups pay much less than my usual rate.',
+      },
+      {
+        title: 'We get building',
+        text: 'The same careful build as any other project, from the first call to launch.',
+      },
+    ],
+    email: 'Email about your group',
   },
   contact: {
     caption: 'First light, and the cat slept through all of it.',

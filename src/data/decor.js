@@ -157,4 +157,16 @@ export const DECOR = {
     ],
     lanterns: [],
   },
+  charities: {
+    foliage: [
+      { side: 'left', top: '6%', width: 250, delay: -3, img: 'foliageL1' },
+      { side: 'right', top: '58%', width: 250, delay: -5, img: 'foliageR2' },
+    ],
+    sparks: [
+      { left: '8%', top: '72%', width: 58, offset: -11, delay: -8, dx: 20 },
+      { left: '92%', top: '28%', width: 62, offset: -12, delay: -16, dx: -20 },
+      { left: '50%', top: '94%', width: 50, offset: -9, delay: -24, dx: 14 },
+    ],
+    lanterns: [],
+  },
 };

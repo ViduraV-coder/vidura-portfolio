@@ -1,4 +1,5 @@
 import About from './components/About';
+import Charities from './components/Charities';
 import Contact from './components/Contact';
 import Cursor from './components/Cursor';
 import Hero from './components/Hero';
@@ -29,13 +30,14 @@ export default function App() {
           <Hero />
           <Ribbons />
           <About />
-          {/* work, toolkit, journey and contact all sit on one long night sky */}
+          {/* work, toolkit, journey, charities and contact all sit on one long night sky */}
           <div className="story" id="story">
             <StoryBackdrop />
             <StorySparkles />
             <Work />
             <Toolkit />
             <Journey />
+            <Charities />
             <Contact />
           </div>
         </main>
