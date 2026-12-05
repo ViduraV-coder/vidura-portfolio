@@ -1,4 +1,4 @@
-# Read by Cloudflare Pages (and Netlify). Other hosts ignore this file.
+# Read by the Cloudflare Worker's static assets (and by Pages or Netlify). Other hosts ignore this file.
 
 /*
   # browsers remember to use https only (one year; no includeSubDomains so other subdomains stay your call)
@@ -32,8 +32,3 @@
 /favicon.svg
   Cache-Control: public, max-age=86400
 
-# Keep the free *.pages.dev addresses out of search results so only viduvish.dev gets indexed
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex

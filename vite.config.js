@@ -42,8 +42,8 @@ function fasterFirstPaint() {
 }
 
 // cloudflare web analytics: page views without cookies, so no consent banner. only added when
-// VITE_CF_ANALYTICS_TOKEN is set (see the README). on cloudflare pages you can switch it on in the
-// dashboard instead (Pages > project > Metrics > Web Analytics) and leave this alone
+// VITE_CF_ANALYTICS_TOKEN is set (see the README). on the cloudflare worker it is a build variable:
+// Workers & Pages > vidura-portfolio > Settings > Builds > Variables and secrets
 function analytics(token) {
   // tokens are plain letters and digits, anything else is dropped with a build warning so a typo can't
   // break the page or put odd text into the html

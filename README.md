@@ -38,7 +38,8 @@ one.
 - Tailwind CSS v4, plus a little plain CSS for keyframes and the painted scenery
 - Three.js for the firefly layer (lazy loaded, only where WebGL is real)
 - GSAP and ScrollTrigger for scroll reveals and the Journey road (lazy loaded)
-- Cloudflare Pages for hosting, with caching and security headers from `public/_headers`
+- A Cloudflare Worker with static assets for hosting, with caching and security headers from
+  `public/_headers`
 
 ## Running it
 
@@ -57,8 +58,8 @@ npm run smoke          # health check of a running copy, see Deploying
 ### Settings
 
 Both are optional, the site works with neither. Put them in a `.env` file (git ignores it) or add
-them as environment variables in Cloudflare Pages (Settings, Variables and secrets). They're read at
-build time, so changing one needs a redeploy.
+them as build variables on the Cloudflare Worker (Settings, Builds, Variables and secrets). They're
+read at build time, so changing one needs a redeploy.
 
 - `VITE_BOOKING_URL`: where the "Book a 15-minute call" buttons go. It has to start with
   `https://`. The default is my Calendly page, set in `src/data/site.js`.
@@ -76,7 +77,7 @@ public/              copied as they are to the site root
   404.html             the not-found page
   robots.txt           crawler rules and the sitemap address
   sitemap.xml          the sitemap
-  _headers             caching and security headers (Cloudflare Pages)
+  _headers             caching and security headers (read by Cloudflare)
   Vidura-Gam-Hewage-CV.pdf, favicon.svg, og.jpg
 scripts/smoke.mjs    post-deploy health check (files, headers, certificate)
 src/
@@ -109,11 +110,15 @@ src/
 
 ## Deploying
 
-It's a static site. On Cloudflare Pages the build command is `npm run build` and the output
-directory is `dist` (add `NODE_VERSION` = `22` if the build asks for it). Pages picks up
-`public/_headers` and `public/404.html` by itself, and `robots.txt` and `sitemap.xml` are in
-`public/`, so they end up at the site root. Any other static host works if you upload what's inside
-`dist/`, but only Cloudflare and Netlify read `_headers`.
+It's a static site served by a Cloudflare Worker with static assets. Every push to `main` starts a
+Workers Build, which runs `npm run build` and then `npx wrangler deploy`. `wrangler.jsonc` tells it
+to upload `dist/` and to answer unknown addresses with `404.html` and a real 404 status. Cloudflare
+reads `public/_headers` as well, and `robots.txt` and `sitemap.xml` are in `public/`, so they end up
+at the site root. Any other static host works if you upload what's inside `dist/`, but only
+Cloudflare and Netlify read `_headers`.
+
+The site only answers on `https://viduvish.dev`. `www.viduvish.dev` redirects there with a 301, and
+the free `workers.dev` address is switched off, so search engines only ever see one address.
 
 After a deploy, check it:
 
@@ -126,61 +131,57 @@ page, the security headers, caching and (on https) the certificate, the http to 
 HSTS. It exits with code 1 if anything fails. If you run it against `npm run preview` the header
 checks will fail, because only Cloudflare applies `_headers`.
 
-To roll back, go to the Cloudflare dashboard, Workers & Pages, the project, Deployments, pick the
-last good one and choose "Rollback to this deployment". Nothing gets rebuilt, so it's live in
-seconds.
+To roll back, go to the Cloudflare dashboard, Workers & Pages, `vidura-portfolio`, Deployments,
+and roll back to the last good version. Nothing gets rebuilt, so it's live in seconds. Then revert
+the bad commit on `main`, or the next push deploys it again.
 
 Also turn off Cloudflare Rocket Loader. It rewrites script tags and can clash with the security
 policy.
 
 ## Test results
 
-Lighthouse and the download sizes were measured on 20 October 2026 against the production build,
-served with gzip and the headers from `public/_headers`. The behaviour, accessibility and contrast
-checks were run again on 1 November 2026 after the client quote went in. The work slider and the
-new card text were checked on 3 December 2026 (axe, keyboard, swipe, contrast, no sideways scroll
-from 320 to 1920px). These are lab numbers from
-a cloud sandbox, so use them as a guide. Real devices and networks will differ.
+Lighthouse was run on 5 December 2026 against the live site, `https://viduvish.dev`, from my own
+machine, so these are lab numbers over a real network and will move between runs. The
+download sizes are from the production build on the same day. The accessibility and behaviour checks
+below were run on 1 November 2026, and the work slider and the new card text on 3 December 2026
+(axe, keyboard, swipe, contrast, no sideways scroll from 320 to 1920px).
 
-### Lighthouse 13.5.0 (median of 3 runs, first load)
+### Lighthouse 12.8.2 (median of 3 runs, first load)
 
 |                          | Mobile (slow 4G, 4x slower CPU) | Desktop               |
 | ------------------------ | ------------------------------- | --------------------- |
-| Performance              | 83 (runs: 83, 84, 82)           | 98 (runs: 98, 97, 99) |
+| Performance              | 74 (runs: 73, 76, 74)           | 94 (runs: 94, 90, 95) |
 | Accessibility            | 100                             | 100                   |
 | Best practices           | 100                             | 100                   |
 | SEO                      | 100                             | 100                   |
-| First Contentful Paint   | 2.4 s                           | 0.5 s                 |
-| Largest Contentful Paint | 3.9 s                           | 1.2 s                 |
-| Total Blocking Time      | 170 ms                          | 30 ms                 |
-| Cumulative Layout Shift  | 0.003                           | 0.006                 |
-| Speed Index              | 2.4 s                           | 0.7 s                 |
+| First Contentful Paint   | 2.7 s                           | 0.6 s                 |
+| Largest Contentful Paint | 4.6 s                           | 1.3 s                 |
+| Total Blocking Time      | 250 ms                          | 20 ms                 |
+| Cumulative Layout Shift  | 0.003                           | 0.018                 |
+| Speed Index              | 3.7 s                           | 1.8 s                 |
 
-Mobile performance is still the one I want to improve. The biggest paint is the hero painting, and
+Mobile performance is the one I want to improve. The biggest paint is the hero painting, and
 Lighthouse's slow-phone profile punishes every image on the way to it. The big pictures further down
-the page (project cards, tool scenes, the sunrise) are lazy images, so they stay out of the first
-load. The moment someone scrolls or presses a key they're told to load anyway, which is long before
-anyone reaches them, so nothing pops in while scrolling. The headline font is preloaded as well.
-Total blocking time moves around a lot between runs here (100 to 270 ms), so treat it as a range.
+the page (project cards, tool scenes, the sunrise) are lazy images, and the headline font is
+preloaded. In these runs Lighthouse still counted about 2.3 MB of images on mobile (43 requests,
+2.7 MB in all), so some lazy images are being fetched during the test. That is the next thing to
+look at.
 
 The first load doesn't include Three.js or GSAP. They download after the first scroll or key press,
-and Three.js only on screens wider than 700px with motion allowed and real WebGL. So the numbers
-above are what someone gets before any animation code arrives.
+and Three.js only on screens wider than 700px with motion allowed and real WebGL.
 
 ### What gets downloaded
 
 | File                              | Size         | Gzip   | When                                                 |
 | --------------------------------- | ------------ | ------ | ---------------------------------------------------- |
-| `index.html` (stylesheet inlined) | 68 kB        | 14 kB  | first load                                           |
-| Main script (React and the page)  | 326 kB       | 90 kB  | first load                                           |
-| GSAP + ScrollTrigger              | 110 kB       | 44 kB  | after the first scroll or key press                  |
-| Three.js fireflies                | 517 kB       | 128 kB | near the story section, wide screens with real WebGL |
-| Fonts (seven woff2 files)         | 208 kB total |        | first load                                           |
-| Images (44 webp files)            | 2.7 MB total |        | hero and first screens at once, the rest lazily      |
+| `index.html` (stylesheet inlined) | 74 kB        | 16 kB  | first load                                           |
+| Main script (React and the page)  | 344 kB       | 94 kB  | first load                                           |
+| GSAP + ScrollTrigger              | 113 kB       | 44 kB  | after the first scroll or key press                  |
+| Three.js fireflies                | 529 kB       | 130 kB | near the story section, wide screens with real WebGL |
+| Fonts (seven woff2 files)         | 213 kB total |        | first load                                           |
+| Images (44 webp files)            | 2.8 MB total |        | hero and first screens at once, the rest lazily      |
 
-The first load comes to about 1.0 MB on mobile and 1.4 MB on desktop (28 and 33 requests, as
-Lighthouse counts them), and about 0.75 MB and 1.1 MB of that is painted images. It used to be
-2.0 MB and 2.2 MB before the lazy images. The whole `dist/` folder is 4.2 MB.
+The whole `dist/` folder is 4.4 MB.
 
 ### Accessibility
 
@@ -204,8 +205,8 @@ Lighthouse counts them), and about 0.75 MB and 1.1 MB of that is painted images.
 
 - Headers (`public/_headers`): Content-Security-Policy (scripts only from the site itself and the
   Cloudflare beacon), Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options,
-  Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy. The free `*.pages.dev`
-  addresses are marked `noindex`.
+  Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy. The free `workers.dev`
+  address is switched off and `www` redirects to the main address, so only one copy can be indexed.
 - Dependencies: `npm audit --omit=dev` reports 0 vulnerabilities for everything that ships. A plain
   `npm audit` currently lists a moderate `minimatch` advisory inside ESLint. That's dev tooling and
   never reaches the site.
@@ -216,17 +217,19 @@ Lighthouse counts them), and about 0.75 MB and 1.1 MB of that is painted images.
 
 ### Behaviour checks
 
-50 end-to-end checks pass in Chromium with Playwright: navigation by mouse, touch and keyboard, the
-mobile menu, the Journey line on tablets and phones (it starts at the first dot, runs dot to dot and
-ends in yellow dots), copying the email (including when the browser blocks it), the CV download, the
-project links, the booking links, the custom cursor, the 404 page, the page with JavaScript switched
-off, and no console errors or failed requests. I also built it with the environment variables unset,
-valid and invalid.
+These were checked in Chromium (the test scripts are not part of this repo): navigation by mouse,
+touch and keyboard, the mobile menu, the Journey line on tablets and phones (it starts at the first
+dot, runs dot to dot and ends in yellow dots), copying the email (including when the browser blocks
+it), the CV download, the project links, the booking links, the custom cursor, the 404 page, the page
+with JavaScript switched off, and no console errors or failed requests. I also built it with the
+environment variables unset, valid and invalid. After every deploy `npm run smoke` checks the live
+files, headers and certificate.
 
 ### Analytics
 
-Visit numbers come from Cloudflare Web Analytics (see `VITE_CF_ANALYTICS_TOKEN`). It sets no
-cookies, so there's no consent banner.
+Visit numbers come from Cloudflare Web Analytics. The token is set as the `VITE_CF_ANALYTICS_TOKEN`
+build variable, and the build adds Cloudflare's beacon script to the page. It sets no cookies, so
+there's no consent banner.
 
 ## Licence
 
