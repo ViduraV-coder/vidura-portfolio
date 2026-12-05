@@ -121,7 +121,7 @@ export const COPY = {
       },
       {
         title: 'I send a reduced quote',
-        text: 'Charities and community groups pay much less than my usual rate.',
+        text: "Registered charities, and volunteer groups that aren't registered, pay much less than my usual rate.",
       },
       {
         title: 'We get building',
