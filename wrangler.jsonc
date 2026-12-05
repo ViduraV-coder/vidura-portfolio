@@ -1,0 +1,12 @@
+// read by `npx wrangler deploy`, the deploy command in the cloudflare dashboard.
+// without this file wrangler guesses the setup and treats the site as a single-page app, which sends
+// every unknown address to the home page with a 200. this one page has no routes, so unknown
+// addresses should get 404.html with a real 404 status
+{
+  "name": "vidura-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}
