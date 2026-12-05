@@ -5,6 +5,10 @@
 {
   "name": "vidura-portfolio",
   "compatibility_date": "2026-12-01",
+  // the site only lives on viduvish.dev. without these two lines every deploy switches the free
+  // workers.dev address (and preview urls) back on, whatever the dashboard says
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
