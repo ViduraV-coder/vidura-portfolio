@@ -8,12 +8,15 @@ let loaded;
 // click looks dead. the jump is remembered here and finished once scrolltrigger has settled. any
 // scrolling by the person cancels it so it never drags them back
 let jump = null;
-window.addEventListener('hashchange', () => {
-  jump = { hash: location.hash, at: performance.now() };
-});
-['wheel', 'touchmove', 'keydown'].forEach((name) =>
-  window.addEventListener(name, () => (jump = null), { passive: true }),
-);
+// (no window while the page is prerendered at build time)
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => {
+    jump = { hash: location.hash, at: performance.now() };
+  });
+  ['wheel', 'touchmove', 'keydown'].forEach((name) =>
+    window.addEventListener(name, () => (jump = null), { passive: true }),
+  );
+}
 
 function finishJump() {
   if (!jump) return;
@@ -55,9 +58,10 @@ export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // resolves on the first sign someone is using the page (straight away if the browser reopened it
-// part-way down)
+// part-way down). one shared promise, however many parts of the page wait on it
+let firstInput;
 export function afterFirstInput() {
-  return new Promise((resolve) => {
+  firstInput ||= new Promise((resolve) => {
     if (window.scrollY > 0) {
       resolve();
       return;
@@ -69,4 +73,5 @@ export function afterFirstInput() {
     };
     events.forEach((name) => window.addEventListener(name, done, { passive: true }));
   });
+  return firstInput;
 }

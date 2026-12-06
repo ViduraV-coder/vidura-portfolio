@@ -1,31 +1,28 @@
 // hero painting = four layers drifting at slightly different speeds (cWin, cRoom, cPer, cMon)
 import { IMG } from '../../assets';
-import useMediaQuery from '../../hooks/useMediaQuery';
 import { Shooting, Twinkle } from './svg';
 
 // on a phone only a slice of the picture shows (the person and desk, ~42% to 90% across) so phones get
-// cut-down copies of the room and the window's right edge. the numbers are where that slice sits in the full frame
+// cut-down copies of the room and the window's right edge. the max-ph numbers are where that slice sits in
+// the full frame. it is chosen in html and css (<picture> + breakpoint classes), not in script, so the
+// prerendered page already has the right picture and nothing swaps once the script runs
 const PHONE = '(max-width: 700px)';
-const ROOM_FULL = { src: IMG.heroRoom, left: 0, width: '100%' };
-const ROOM_PHONE = { src: IMG.heroRoomPhone, left: '38.038%', width: '53.947%' };
-const WINDOW_FULL = { src: IMG.heroWindow, left: '0%', width: '45.455%' };
-const WINDOW_PHONE = { src: IMG.heroWindowPhone, left: '35.407%', width: '10.048%' };
 
 export default function HeroScene() {
-  const phone = useMediaQuery(PHONE);
-  const room = phone ? ROOM_PHONE : ROOM_FULL;
-  const win = phone ? WINDOW_PHONE : WINDOW_FULL;
-
   return (
     <>
       <div className="cam">
         {/* window view */}
         <div className="lay" style={{ animation: 'cWin 24s ease-in-out infinite alternate' }}>
-          <img
-            src={win.src}
-            alt=""
-            style={{ left: win.left, top: '0%', width: win.width, height: '55.26%' }}
-          />
+          <picture>
+            <source media={PHONE} srcSet={IMG.heroWindowPhone} />
+            <img
+              className="left-0 w-[45.455%] max-ph:left-[35.407%] max-ph:w-[10.048%]"
+              src={IMG.heroWindow}
+              alt=""
+              style={{ top: '0%', height: '55.26%' }}
+            />
+          </picture>
           <svg
             aria-hidden="true"
             className="fx"
@@ -261,11 +258,15 @@ export default function HeroScene() {
         </div>
         {/* room, with the window cut out */}
         <div className="lay" style={{ animation: 'cRoom 24s ease-in-out infinite alternate' }}>
-          <img
-            src={room.src}
-            alt="Illustrated attic room at night"
-            style={{ left: room.left, top: 0, width: room.width, height: '100%' }}
-          />
+          <picture>
+            <source media={PHONE} srcSet={IMG.heroRoomPhone} />
+            <img
+              className="left-0 w-full max-ph:left-[38.038%] max-ph:w-[53.947%]"
+              src={IMG.heroRoom}
+              alt="Illustrated attic room at night"
+              style={{ top: 0, height: '100%' }}
+            />
+          </picture>
           <img
             src={IMG.cat}
             alt=""

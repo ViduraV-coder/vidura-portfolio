@@ -8,6 +8,7 @@ import {
   SKY_WIDTH,
 } from '../../data/fireflies';
 import { BAND_EDGES, PAD_BOTTOM, PAD_TOP } from '../../data/skyBands';
+import useAfterFirstInput from '../../hooks/useAfterFirstInput';
 import { useSkyActive } from '../../lib/skyState';
 import { Fireflies, Shooting } from './svg';
 
@@ -53,6 +54,10 @@ function SkyBands() {
 }
 
 export default function StoryBackdrop() {
+  // the sky and star pictures are css backgrounds, which load the moment they render. the sky starts below
+  // the hero, so they wait for the first scroll
+  const ready = useAfterFirstInput();
+  const bg = (value) => (ready ? value : undefined);
   return (
     <>
       <div className="sGlobal" aria-hidden="true">
@@ -62,7 +67,7 @@ export default function StoryBackdrop() {
             top: 0,
             width: '100%',
             height: '100%',
-            background: `url(${IMG.storySky}) 0 0 / 100% 100% no-repeat`,
+            background: bg(`url(${IMG.storySky}) 0 0 / 100% 100% no-repeat`),
           }}
         />
         <div
@@ -71,7 +76,7 @@ export default function StoryBackdrop() {
             right: 0,
             top: 0,
             height: 4428,
-            background: `url(${IMG.storyStarsA}) 0 0 / 640px 640px repeat`,
+            background: bg(`url(${IMG.storyStarsA}) 0 0 / 640px 640px repeat`),
             opacity: 0.9,
             animation: 'starsTw 5.2s ease-in-out infinite',
             WebkitMaskImage: 'linear-gradient(180deg,#000 0%,#000 52%,transparent 100%)',
@@ -84,7 +89,7 @@ export default function StoryBackdrop() {
             right: 0,
             top: 0,
             height: 4428,
-            background: `url(${IMG.storyStarsB}) 210px 330px / 640px 640px repeat`,
+            background: bg(`url(${IMG.storyStarsB}) 210px 330px / 640px 640px repeat`),
             animation: 'starsTw 7.4s ease-in-out -2.6s infinite',
             WebkitMaskImage: 'linear-gradient(180deg,#000 0%,#000 48%,transparent 100%)',
             maskImage: 'linear-gradient(180deg,#000 0%,#000 48%,transparent 100%)',
@@ -92,7 +97,7 @@ export default function StoryBackdrop() {
         />
         <img
           className="sMoon"
-          src={IMG.storyMoon}
+          src={bg(IMG.storyMoon)}
           alt=""
           loading="lazy"
           data-soon=""
@@ -174,7 +179,8 @@ export default function StoryBackdrop() {
             animation: 'mistDrift 62s ease-in-out -40s infinite alternate',
           }}
         />
-        <SkyBands />
+        {/* hundreds of svg fireflies: added after the first scroll, the sky starts below the hero */}
+        {ready && <SkyBands />}
       </div>
     </>
   );

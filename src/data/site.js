@@ -80,11 +80,11 @@ export const HERO = {
 
 export const ABOUT = {
   eyebrow: '01 - ABOUT',
-  lead: "I'm a freelance full-stack developer with more than five years of building websites and web apps. I work with small businesses and charities and I do every project myself, from the first call to launch, so you always talk to the person building your site. I like sweating the small details.",
+  lead: "I'm a freelance full-stack developer building websites and web apps. I work with small businesses and charities and I do every project myself, from the first call to launch, so you always talk to the person building your site. I like sweating the small details.",
   stats: [
     { value: '5+ yrs', label: 'building for the web' },
     { value: 'London', label: "where I'm based" },
-    { value: '15+', label: 'projects delivered on schedule' },
+    { value: '2', label: 'countries with clients, the UK and Sri Lanka' },
   ],
 };
 
@@ -102,6 +102,7 @@ export const COPY = {
   work: {
     caption:
       'The valley switches its lights on, one window at a time. Each one is something I built.',
+    lead: 'Sites for clients in the UK and Sri Lanka, from charities to shops and freight.',
   },
   // prices are "from" figures; every project still gets a fixed quote after the call
   services: {
@@ -121,20 +122,8 @@ export const COPY = {
         ],
       },
       {
-        name: 'Online shop',
-        price: '£2,500',
-        line: 'Sell your products online.',
-        items: [
-          'WooCommerce or Shopify',
-          'Products, categories and cart',
-          'Card payments',
-          'Add products yourself after launch',
-        ],
-        like: 'Like Imedra Healthcare',
-      },
-      {
         name: 'Business website',
-        price: '£2,800',
+        price: '£2,500',
         line: 'For service businesses that run on enquiries.',
         items: [
           'A page for each service',
@@ -142,7 +131,19 @@ export const COPY = {
           'Leads sent to your CRM or inbox',
           'WhatsApp and online booking',
         ],
-        like: "Like Purehydro and St. Anthony's",
+        like: "Like St. Anthony's Service",
+      },
+      {
+        name: 'Online shop',
+        price: '£2,800',
+        line: 'Sell your products online.',
+        items: [
+          'WooCommerce or Shopify',
+          'Products, categories and cart',
+          'Card payments',
+          'Add products yourself after launch',
+        ],
+        like: 'Like Purehydro and Imedra Healthcare',
       },
     ],
     extras: [
@@ -171,7 +172,7 @@ export const COPY = {
       },
     ],
     terms:
-      "50% to start · 50% at launch · The site is yours once it's paid for · Hosting and your domain stay in your name",
+      "50% to start · 50% at launch · No VAT to add, I'm not VAT registered · The site is yours once it's paid for · Hosting and your domain stay in your name",
     charityLink: 'Charities get 40% off',
     faqTitle: 'Questions people ask',
     faq: [
@@ -231,6 +232,35 @@ export const COPY = {
     caption: 'First light, and the cat slept through all of it.',
     lead: "Tell me about your business or charity and what you need, and we'll work out a fixed price on a short call.",
     book: 'Book a free 15-minute call',
+    // the enquiry form has no server behind it: sending opens the visitor's own email app with the answers
+    // filled in, so nothing is stored here and the privacy notice stays simple
+    formOr: 'or tell me about it here',
+    form: {
+      name: 'Your name',
+      org: 'Business or charity',
+      need: 'What do you need?',
+      needs: [
+        'Starter website',
+        'Business website',
+        'Online shop',
+        'A bigger build',
+        'Care plan for a site I have',
+        'Not sure yet',
+      ],
+      budget: 'Rough budget',
+      budgets: [
+        'Under £1,500',
+        '£1,500 - £3,000',
+        '£3,000 - £7,000',
+        '£7,000 or more',
+        'Not sure yet',
+      ],
+      charity: "We're a charity or volunteer group",
+      message: 'Tell me a bit about it',
+      send: 'Write the email',
+      note: 'Opens your email app with this filled in, ready to send.',
+      privacy: 'How I handle your details',
+    },
     or: 'or write to me directly',
     copy: 'Copy',
     copied: 'Copied!',
@@ -239,6 +269,8 @@ export const COPY = {
 };
 
 export const FOOTER = {
+  privacy: { href: '/privacy', label: 'Privacy' },
+  terms: { href: '/terms', label: 'Terms' },
   paintedWith: 'Painted with',
   stack: ['React', 'Three.js', 'GSAP', 'Tailwind'],
   backToTop: 'Back to top ↑',

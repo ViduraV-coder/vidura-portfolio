@@ -88,11 +88,17 @@ check(
   html.includes('property="og:image" content="https://viduvish.dev/og.jpg"'),
   'share image is set',
 );
-check(html.includes('<noscript>'), 'has the no-JavaScript fallback');
+// the build prerenders the page into index.html (scripts/prerender.mjs), so it reads before and without js
+check(
+  html.includes('I build worlds') && html.includes('Online shop'),
+  'page is prerendered into the html',
+);
 check(html.includes('application/ld+json'), 'has the structured data');
 
 // everything index.html pulls in has to exist
-const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map((m) => m[1]);
+const refs = [...html.matchAll(/(?:src|href|srcSet|srcset)="(\.?\/(?:assets\/)?[^"#\s]+)"/g)]
+  .map((m) => m[1])
+  .filter((ref) => ref.startsWith('./') || ref.startsWith('/assets/'));
 const missing = [];
 for (const ref of new Set(refs)) {
   const res = await get(ref);
@@ -117,6 +123,13 @@ section('Files');
 // the site is freelance only, so the old CV is not served any more
 const cv = await get('/Vidura-Gam-Hewage-CV.pdf');
 check(cv.status === 404, 'the old CV address is gone (404)');
+
+// the privacy notice and terms of business, linked from the footer
+for (const page of ['/privacy', '/terms']) {
+  const res = await get(page);
+  const text = await res.text();
+  check(res.status === 200 && text.includes('Vidura Vishwanath'), `${page} loads`);
+}
 
 const og = await get('/og.jpg');
 check(

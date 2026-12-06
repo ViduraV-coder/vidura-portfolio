@@ -18,5 +18,6 @@ export function useSkyActive() {
       return () => listeners.delete(notify);
     },
     () => active,
+    () => false,
   );
 }

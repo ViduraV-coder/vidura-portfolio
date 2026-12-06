@@ -17,11 +17,10 @@ export default function usePauseOffscreenSvg() {
     const phone = window.matchMedia('(max-width: 700px)');
     const touch = window.matchMedia('(hover: none)');
 
-    const animated = [...document.querySelectorAll('svg')].filter(
-      (svg) =>
-        !svg.parentElement.closest('svg') &&
-        svg.querySelector('animate, animateTransform, animateMotion, set'),
-    );
+    const isAnimated = (svg) =>
+      !svg.parentElement.closest('svg') &&
+      svg.querySelector('animate, animateTransform, animateMotion, set');
+    const animated = [...document.querySelectorAll('svg')].filter(isAnimated);
 
     const onScreen = new Set();
     let scrolling = false;
@@ -66,7 +65,24 @@ export default function usePauseOffscreenSvg() {
     animated.forEach((svg) => observer.observe(svg));
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    // the toolkit scenes arrive after the first scroll (ToolCard.jsx): watch those too, paused until seen
+    const added = new MutationObserver((records) => {
+      records.forEach((record) =>
+        record.addedNodes.forEach((node) => {
+          if (node.nodeType !== 1) return;
+          const found =
+            node.tagName === 'svg' ? [node] : [...(node.querySelectorAll?.('svg') ?? [])];
+          found.filter(isAnimated).forEach((svg) => {
+            svg.pauseAnimations();
+            observer.observe(svg);
+          });
+        }),
+      );
+    });
+    added.observe(document.body, { childList: true, subtree: true });
+
     return () => {
+      added.disconnect();
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       clearTimeout(settleTimer);

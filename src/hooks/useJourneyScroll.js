@@ -81,9 +81,13 @@ export default function useJourneyScroll(sectionRef, pathRef) {
           const run = { progress: 0 };
           // tween is declared first on purpose: if the page is already past the road when gsap loads (reload
           // part-way down, jump to Contact) onUpdate fires while the tween is still being created and a const
-          // wouldn't exist yet
+          // wouldn't exist yet. while it is being taken down (the window resized across 1000px) its
+          // scrolltrigger is already gone, so that counts as not there too
           let tween;
-          const total = () => (tween ? tween.scrollTrigger.end - tween.scrollTrigger.start : 1);
+          const total = () => {
+            const trigger = tween?.scrollTrigger;
+            return trigger ? trigger.end - trigger.start : 1;
+          };
           // scrub: 0.4 = the line catches up with your scroll over a moment
           tween = gsap.to(run, {
             progress: 1,

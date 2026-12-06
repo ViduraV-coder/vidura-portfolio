@@ -32,14 +32,22 @@ function Arrow({ dir, label, controls, off, onClick }) {
 }
 
 // the arrows, a "02 / 06" counter with the name of the card in front, and a small progress bar.
-// only used while the work cards are a slider
-export default function SliderControls({ index, total, title, controls, onPrev, onNext }) {
+// used while the work cards (tablets and phones) or the toolkit cards (phones) are a slider
+export default function SliderControls({
+  index,
+  total,
+  title,
+  controls,
+  onPrev,
+  onNext,
+  noun = 'project',
+}) {
   const pad = (n) => String(n).padStart(2, '0');
   return (
     <div className="mt-1 flex items-center justify-between gap-4">
       <Arrow
         dir="prev"
-        label="Previous project"
+        label={`Previous ${noun}`}
         controls={controls}
         off={index === 0}
         onClick={onPrev}
@@ -68,7 +76,7 @@ export default function SliderControls({ index, total, title, controls, onPrev, 
       </div>
       <Arrow
         dir="next"
-        label="Next project"
+        label={`Next ${noun}`}
         controls={controls}
         off={index === total - 1}
         onClick={onNext}

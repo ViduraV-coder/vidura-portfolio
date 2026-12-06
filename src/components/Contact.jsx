@@ -5,6 +5,7 @@ import ContactBackdrop from './art/ContactBackdrop';
 import ChapterIntro from './ui/ChapterIntro';
 import BookCall from './ui/BookCall';
 import CalendarIcon from './ui/CalendarIcon';
+import EnquiryForm from './EnquiryForm';
 import { GHOST_BUTTON } from './ui/classes';
 
 export default function Contact() {
@@ -47,6 +48,13 @@ export default function Contact() {
           <CalendarIcon />
           {COPY.contact.book}
         </BookCall>
+        <div
+          data-reveal
+          className="mx-auto mt-6 w-fit rounded-full bg-[rgba(30,8,44,0.85)] px-4 py-1.5 font-mono text-[13px] tracking-[0.14em] text-white uppercase [text-shadow:0_1px_2px_rgba(44,12,58,0.4),0_0_16px_rgba(44,12,58,0.5)]"
+        >
+          {COPY.contact.formOr}
+        </div>
+        <EnquiryForm />
         <div
           data-reveal
           className="mx-auto mt-6 w-fit rounded-full bg-[rgba(30,8,44,0.85)] px-4 py-1.5 font-mono text-[13px] tracking-[0.14em] text-white uppercase [text-shadow:0_1px_2px_rgba(44,12,58,0.4),0_0_16px_rgba(44,12,58,0.5)]"
@@ -97,6 +105,17 @@ export default function Contact() {
         <span className="flex flex-col gap-1.5 max-ph:items-center">
           <span>
             © {SITE.year} {SITE.name}
+          </span>
+          <span className="flex gap-4">
+            {[FOOTER.privacy, FOOTER.terms].map((link) => (
+              <a
+                className="m-[-10px_-6px] p-[10px_6px] text-cream underline underline-offset-2"
+                href={link.href}
+                key={link.href}
+              >
+                {link.label}
+              </a>
+            ))}
           </span>
         </span>
         <span className="flex flex-wrap items-center gap-2">

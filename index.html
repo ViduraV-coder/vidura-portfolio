@@ -41,77 +41,102 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Vidura Vishwanath",
-        "url": "https://viduvish.dev/",
-        "email": "hello@viduvish.dev",
-        "jobTitle": "Freelance Full-Stack Developer",
-        "description": "Freelance web developer in London building websites for small businesses and charities, from first call to launch.",
-        "knowsAbout": ["React", "Next.js", "Node.js", "Supabase", "Web development"],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "London",
-          "addressCountry": "GB"
-        },
-        "sameAs": ["https://github.com/ViduraV-coder", "https://linkedin.com/in/vidura-vishwanath"]
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://viduvish.dev/#vidura",
+            "name": "Vidura Vishwanath",
+            "url": "https://viduvish.dev/",
+            "email": "hello@viduvish.dev",
+            "jobTitle": "Freelance Full-Stack Developer",
+            "description": "Freelance web developer in London building websites for small businesses and charities, from first call to launch.",
+            "knowsAbout": [
+              "Webflow",
+              "WordPress",
+              "Shopify",
+              "React",
+              "Next.js",
+              "Web development"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "London",
+              "addressCountry": "GB"
+            },
+            "sameAs": [
+              "https://github.com/ViduraV-coder",
+              "https://linkedin.com/in/vidura-vishwanath"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://viduvish.dev/#service",
+            "name": "Vidura Vishwanath - websites for small businesses and charities",
+            "url": "https://viduvish.dev/",
+            "email": "hello@viduvish.dev",
+            "image": "https://viduvish.dev/og.jpg",
+            "description": "Fixed-price websites, online shops and care plans for small businesses and charities. Charities get 40% off.",
+            "founder": { "@id": "https://viduvish.dev/#vidura" },
+            "priceRange": "£1,400 - £7,000+",
+            "currenciesAccepted": "GBP",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "London",
+              "addressCountry": "GB"
+            },
+            "areaServed": [{ "@type": "Country", "name": "United Kingdom" }],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Website packages",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": "Starter website" },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 1400,
+                    "priceCurrency": "GBP"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": "Business website" },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 2500,
+                    "priceCurrency": "GBP"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": "Online shop" },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 2800,
+                    "priceCurrency": "GBP"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": "Care plan" },
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": 90,
+                    "priceCurrency": "GBP",
+                    "unitText": "month"
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     </script>
   </head>
   <body>
+    <!-- the build fills this with a prerendered copy of the page (scripts/prerender.mjs), so it also reads
+         without javascript -->
     <div id="root"></div>
-    <noscript>
-      <div
-        style="
-          box-sizing: border-box;
-          min-height: 100vh;
-          padding: 96px 24px;
-          background: #070b1f;
-          color: #f3e9d2;
-          font:
-            18px/1.6 system-ui,
-            -apple-system,
-            'Segoe UI',
-            Roboto,
-            sans-serif;
-        "
-      >
-        <div style="max-width: 560px; margin: 0 auto">
-          <h1
-            style="
-              margin: 0;
-              font:
-                600 34px/1.15 Georgia,
-                serif;
-            "
-          >
-            Vidura Vishwanath
-          </h1>
-          <p style="margin: 8px 0 24px; color: #ffc25e">
-            Websites for small businesses and charities, London
-          </p>
-          <p style="margin: 0 0 16px">
-            I build websites for small businesses and charities, with fixed prices from £1,400 and
-            40% off for charities.
-          </p>
-          <p style="margin: 0 0 16px">
-            This page needs JavaScript to show the full portfolio. Until you turn it on, you can
-            reach me here:
-          </p>
-          <ul style="padding-left: 20px">
-            <li>
-              Email:
-              <a href="mailto:hello@viduvish.dev" style="color: #8fdcff">hello@viduvish.dev</a>
-            </li>
-            <li><a href="https://github.com/ViduraV-coder" style="color: #8fdcff">GitHub</a></li>
-            <li>
-              <a href="https://linkedin.com/in/vidura-vishwanath" style="color: #8fdcff"
-                >LinkedIn</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

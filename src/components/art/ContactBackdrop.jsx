@@ -1,8 +1,11 @@
 // sunrise behind the contact section, plus the sleeping cat
 import { IMG } from '../../assets';
+import useAfterFirstInput from '../../hooks/useAfterFirstInput';
 import { Twinkle } from './svg';
 
 export default function ContactBackdrop() {
+  // the sunrise is at the very bottom of the page, its pictures wait for the first scroll
+  const soon = useAfterFirstInput();
   return (
     <>
       <div
@@ -165,7 +168,7 @@ export default function ContactBackdrop() {
       </svg>
       <div style={{ left: 0, bottom: 0, width: '100%', aspectRatio: '1420/744' }}>
         <img
-          src={IMG.dawnCity}
+          src={soon ? IMG.dawnCity : undefined}
           alt=""
           loading="lazy"
           decoding="async"
@@ -347,7 +350,7 @@ export default function ContactBackdrop() {
         }}
       />
       <img
-        src={IMG.cat}
+        src={soon ? IMG.cat : undefined}
         alt="A calico cat asleep"
         loading="lazy"
         data-soon=""

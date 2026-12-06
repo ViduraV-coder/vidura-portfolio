@@ -1,21 +1,19 @@
+import { lazy, Suspense } from 'react';
+import useAfterFirstInput from '../hooks/useAfterFirstInput';
 import useLean from '../hooks/useLean';
 import useScrollPreview from '../hooks/useScrollPreview';
-import AnthonyFx from './art/work/AnthonyFx';
-import FletchingFx from './art/work/FletchingFx';
-import ImedraFx from './art/work/ImedraFx';
-import NatyaFx from './art/work/NatyaFx';
-import PurehydroFx from './art/work/PurehydroFx';
-import WillpowerFx from './art/work/WillpowerFx';
 import BrowserFrame from './BrowserFrame';
 
-// the animated lights that sit on top of each backdrop, keyed by project slug
+// the animated lights that sit on top of each backdrop, keyed by project slug. hundreds of svg animations
+// in all, so they are their own downloads and only added after the first scroll (the cards are far below
+// the hero); until then the painted backdrop is all there is, and nobody is looking yet
 const FX = {
-  'st-anthonys': AnthonyFx,
-  purehydro: PurehydroFx,
-  fletching: FletchingFx,
-  imedra: ImedraFx,
-  natyadarshitha: NatyaFx,
-  willpower: WillpowerFx,
+  'st-anthonys': lazy(() => import('./art/work/AnthonyFx')),
+  purehydro: lazy(() => import('./art/work/PurehydroFx')),
+  fletching: lazy(() => import('./art/work/FletchingFx')),
+  imedra: lazy(() => import('./art/work/ImedraFx')),
+  natyadarshitha: lazy(() => import('./art/work/NatyaFx')),
+  willpower: lazy(() => import('./art/work/WillpowerFx')),
 };
 
 // tailwind needs whole class strings, so the sizes the data file can ask for are spelled out
@@ -68,6 +66,8 @@ const STACKED_TEXT = {
 STACKED_TEXT.flip = STACKED_TEXT.wide;
 
 export default function WorkCard({ project: p, slide }) {
+  // the cards are well below the hero: their pictures are only asked for after the first scroll
+  const soon = useAfterFirstInput();
   const lean = useLean();
   const preview = useScrollPreview();
   const Fx = FX[p.slug];
@@ -89,20 +89,26 @@ export default function WorkCard({ project: p, slide }) {
       {/* an img rather than a css background so the browser can hold it back until the card is near the screen */}
       <img
         className="cardArt absolute inset-0 size-full animate-[kenb_22s_ease-in-out_infinite_alternate] object-cover"
-        src={p.backdrop}
+        src={soon ? p.backdrop : undefined}
         alt=""
         loading="lazy"
         decoding="async"
         data-soon=""
         style={{ objectPosition: p.backdropPosition }}
       />
-      <Fx />
+      {soon && Fx && (
+        <Suspense fallback={null}>
+          <Fx />
+        </Suspense>
+      )}
       <BrowserFrame
         kind={kind}
         domain={p.domain}
         title={p.title}
         wire={p.wire}
         screenshot={p.screenshot}
+        screenshotPhone={p.screenshotPhone}
+        soon={soon}
       />
       <span
         className="absolute top-5 right-5 z-5 flex size-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.28)] bg-[rgba(10,14,40,0.62)] text-[18px] text-cream backdrop-blur-[10px]"

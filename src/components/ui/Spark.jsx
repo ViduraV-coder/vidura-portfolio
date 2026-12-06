@@ -1,7 +1,9 @@
 import { IMG } from '../../assets';
+import useAfterFirstInput from '../../hooks/useAfterFirstInput';
 
 // offset pulls it up and left so the glow lands on the left/top point
 export default function Spark({ left, top, width, offset, delay, dx }) {
+  const soon = useAfterFirstInput();
   return (
     <div
       className="spark"
@@ -14,7 +16,14 @@ export default function Spark({ left, top, width, offset, delay, dx }) {
         '--dx': `${dx}px`,
       }}
     >
-      <img src={IMG.lantern} alt="" width="420" height="520" loading="lazy" />
+      <img
+        src={soon ? IMG.lantern : undefined}
+        alt=""
+        width="420"
+        height="520"
+        loading="lazy"
+        data-soon=""
+      />
     </div>
   );
 }

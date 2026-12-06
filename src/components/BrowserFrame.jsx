@@ -113,7 +113,15 @@ function WindowButtons() {
 }
 
 // fake chrome window (windows): the screenshot if there is one, otherwise the wireframe
-export default function BrowserFrame({ kind, domain, title, wire, screenshot }) {
+export default function BrowserFrame({
+  kind,
+  domain,
+  title,
+  wire,
+  screenshot,
+  screenshotPhone,
+  soon = true,
+}) {
   const [scroll, setScroll] = useState(null);
 
   return (
@@ -176,14 +184,21 @@ export default function BrowserFrame({ kind, domain, title, wire, screenshot }) 
       {screenshot ? (
         // whole page seen through a 16:10 window
         <div className="aspect-[16/10] overflow-hidden bg-[#f4f6ff]">
-          <img
-            className="wframe__shot block h-auto w-full [transition:transform_0.9s_ease] group-[.is-previewing]/card:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite] group-[.is-previewing]/card:will-change-transform [@media(hover:none)]:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite]"
-            style={scroll}
-            src={screenshot}
-            alt={`${title} home page`}
-            loading="lazy"
-            onLoad={(event) => setScroll(scrollFor(event.currentTarget))}
-          />
+          {/* soon: the card asks for the picture only after the first scroll (WorkCard.jsx) */}
+          {soon && (
+            <picture className="block">
+              {/* phones show the frame about 300px wide, so the 640px copy is plenty there */}
+              {screenshotPhone && <source media="(max-width: 700px)" srcSet={screenshotPhone} />}
+              <img
+                className="wframe__shot block h-auto w-full [transition:transform_0.9s_ease] group-[.is-previewing]/card:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite] group-[.is-previewing]/card:will-change-transform [@media(hover:none)]:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite]"
+                style={scroll}
+                src={screenshot}
+                alt={`${title} home page`}
+                loading="lazy"
+                onLoad={(event) => setScroll(scrollFor(event.currentTarget))}
+              />
+            </picture>
+          )}
         </div>
       ) : (
         <Wireframe colors={wire} />

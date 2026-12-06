@@ -1,6 +1,8 @@
 import { IMG } from '../../assets';
+import useAfterFirstInput from '../../hooks/useAfterFirstInput';
 
 export default function Lantern({ left, top, width, offset, dur, delay, hue, label }) {
+  const soon = useAfterFirstInput();
   return (
     <div
       className="lantern"
@@ -14,12 +16,13 @@ export default function Lantern({ left, top, width, offset, dur, delay, hue, lab
       }}
     >
       <img
-        src={IMG.lantern}
+        src={soon ? IMG.lantern : undefined}
         alt=""
         width="420"
         height="520"
         style={{ filter: `hue-rotate(${hue}deg) saturate(1.08)` }}
         loading="lazy"
+        data-soon=""
       />
       <span>{label}</span>
     </div>

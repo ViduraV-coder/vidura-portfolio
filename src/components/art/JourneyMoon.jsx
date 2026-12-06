@@ -1,11 +1,13 @@
 // same moon as the main sky, tinted pink
 import { IMG } from '../../assets';
+import useAfterFirstInput from '../../hooks/useAfterFirstInput';
 
 export default function JourneyMoon() {
+  const soon = useAfterFirstInput();
   return (
     <>
       <img
-        src={IMG.storyMoon}
+        src={soon ? IMG.storyMoon : undefined}
         alt=""
         loading="lazy"
         data-soon=""

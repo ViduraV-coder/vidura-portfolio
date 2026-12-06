@@ -15,8 +15,8 @@ export const JOURNEY = [
   {
     years: '2024 - 2026',
     title: 'Freelance Full-Stack Developer',
-    org: 'Tetrad Global · Remote',
-    text: '6 sites and web apps and 15+ smaller projects, many with lead and booking set-ups for small businesses.',
+    org: 'Freelance, through Tetrad Global · Remote',
+    text: 'Sites and web apps for clients, many with lead and booking set-ups for small businesses.',
   },
   {
     years: 'NOW',

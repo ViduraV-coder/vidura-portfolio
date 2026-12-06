@@ -13,6 +13,21 @@ export default function useReducedMotion() {
     };
     apply();
     query.addEventListener('change', apply);
-    return () => query.removeEventListener('change', apply);
+    // the toolkit scenes arrive after the first scroll (ToolCard.jsx), so pause those as they appear too
+    const added = new MutationObserver((records) => {
+      if (!query.matches) return;
+      records.forEach((record) =>
+        record.addedNodes.forEach((node) => {
+          if (node.nodeType !== 1) return;
+          if (node.tagName === 'svg') node.pauseAnimations?.();
+          node.querySelectorAll?.('svg').forEach((svg) => svg.pauseAnimations?.());
+        }),
+      );
+    });
+    added.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      query.removeEventListener('change', apply);
+      added.disconnect();
+    };
   }, []);
 }

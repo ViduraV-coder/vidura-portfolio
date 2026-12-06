@@ -16,21 +16,27 @@ Live at <https://viduvish.dev>
 - Hero: a painted, lamplit attic with animated lights and a "Book a free 15-minute call" button. The
   underline in the heading draws itself and the green dot in the badge pulses
 - About: a short intro with an animated portrait
-- Work: six projects with real screenshots that scroll on hover, a list of what I delivered on
-  each and what it did for the client, a few numbers and a client quote. On tablets and
+- Work: six projects, for clients in the UK and Sri Lanka, with real screenshots that scroll on
+  hover, a list of what I delivered on each and what it did for the client, a few numbers and a
+  client quote. On tablets and
   phones (1000px and narrower) the projects become one row you swipe through, with arrows and a
   counter, so the page doesn't get longer as I add more
-- Services: packages with "from" prices (starter site, online shop, business site, bigger builds and
-  a monthly care plan), how a project runs in four steps, the payment terms and a short FAQ
+- Services: packages with "from" prices (starter site, business site, online shop, bigger builds and
+  a monthly care plan), how a project runs in four steps, the payment terms (no VAT, I'm not VAT
+  registered) and a short FAQ
 - Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
-  integrations), each as an arched card with its own animated scene
+  integrations), each as an arched card with its own animated scene. On phones the arches stand in
+  one row you swipe through, like the work cards
 - Journey: four short stops, study to freelance, as a timeline that draws itself as you scroll
 - Good causes: charities and volunteer groups get 40% off every package. Three short steps and two
   buttons, one to book a call and one that opens an email already set up for a charity enquiry
-- Contact: book a call, copy my email, GitHub and LinkedIn
+- Contact: book a call, a short enquiry form (it opens your own email app with the answers filled
+  in, nothing is sent to a server), copy my email, GitHub and LinkedIn
 
-There's also a custom 404 page, `robots.txt`, `sitemap.xml`, a link preview image, structured data
-(JSON-LD) and a plain fallback for when JavaScript is off. It works from 320px phones up to 4K and
+There's also a privacy notice (`/privacy`), terms of business (`/terms`), a custom 404 page,
+`robots.txt`, `sitemap.xml`, a link preview image and structured data (JSON-LD: me as a person, and
+the business with its prices). The build prerenders the whole page into `index.html`, so it shows
+before the script arrives and reads fine with JavaScript off. It works from 320px phones up to 4K and
 5K screens, and it respects "reduce motion". On wide screens with a mouse there's also a small amber
 cursor (`src/components/Cursor.jsx`). Touch screens, narrow windows and reduced motion keep the normal
 one.
@@ -51,7 +57,7 @@ You need Node 20.19 or newer.
 ```bash
 npm install
 npm run dev            # dev server at http://localhost:5173
-npm run build          # production build into dist/
+npm run build          # production build into dist/, with the page prerendered into index.html
 npm run preview        # serves dist/ at http://localhost:4173
 npm run lint           # eslint
 npm run format:check   # prettier check (npm run format fixes it)
@@ -75,19 +81,23 @@ and the build prints a warning.
 ## Project layout
 
 ```
-index.html           title, description, link preview tags, JSON-LD, no-JavaScript fallback
+index.html           title, description, link preview tags, JSON-LD
 public/              copied as they are to the site root
   404.html             the not-found page
+  privacy.html         the privacy notice (/privacy)
+  terms.html           terms of business (/terms)
   robots.txt           crawler rules and the sitemap address
   sitemap.xml          the sitemap
   _headers             caching and security headers (read by Cloudflare)
   favicon.svg, og.jpg
+scripts/prerender.mjs  puts the server-rendered page into dist/index.html after the build
 scripts/smoke.mjs    post-deploy health check (files, headers, certificate)
 src/
   data/                all the words and numbers, start here (site, work, results, journey, toolkit ...)
   components/          one file per section, plus cards, small ui pieces and the painted scenes (art/)
   hooks/               scroll, motion, lazy picture loading, clipboard and media-query hooks
   lib/motion.js        loads GSAP + ScrollTrigger after the first scroll or key press
+  entry-server.jsx     renders the page to html at build time (used by scripts/prerender.mjs)
   styles/              Tailwind setup, keyframes, scenery and responsive rules
   assets/              painted images (webp), project screenshots (shots/) and bundled fonts
 ```
@@ -103,10 +113,14 @@ src/
 - Numbers under the projects: `src/data/results.js`
 - Screenshots: `src/assets/shots/<slug>.webp`, named after the project's slug in `work.js`
   (`st-anthonys`, `purehydro`, `fletching`, `imedra`, `natyadarshitha`, `willpower`). Use the whole
-  home page as one tall picture, about 1440px wide. The card scrolls through it on hover.
+  home page as one tall picture, about 1440px wide. The card scrolls through it on hover. Phones
+  get a 640px-wide copy from `src/assets/shots/phone/<slug>.webp` if there is one; make it again
+  when the big one changes.
 - Testimonials: `src/data/testimonials.js`, clients only. The first quote (Matthew Breakwell,
   WillPower Alliance) is the big full-width card; new client quotes go under it. A card with no
   quote or name stays hidden. Set `SHOW_TESTIMONIALS` to `false` to hide the whole section.
+- Privacy notice and terms: `public/privacy.html` and `public/terms.html`, plain pages with their
+  own styles. Change the "Last updated" date at the bottom when the words change.
 - Link preview image: `public/og.jpg` is a 1200 x 630 screenshot of the hero. Retake it after a
   change to the hero or the name.
 - Accent colour: one variable at the top of `src/styles/base.css`
@@ -131,7 +145,8 @@ After a deploy, check it:
 npm run smoke -- https://viduvish.dev
 ```
 
-That checks the home page and every file it links to, that the old CV address is gone, `robots.txt`,
+That checks the home page (and that it was prerendered) and every file it links to, that the old
+CV address is gone, the privacy and terms pages, `robots.txt`,
 `sitemap.xml`, the 404
 page, the security headers, caching and (on https) the certificate, the http to https redirect and
 HSTS. It exits with code 1 if anything fails. If you run it against `npm run preview` the header
@@ -158,38 +173,40 @@ phone width, with and without reduced motion.
 
 |                          | Mobile (slow 4G, 4x slower CPU) | Desktop               |
 | ------------------------ | ------------------------------- | --------------------- |
-| Performance              | 74 (runs: 72, 75, 74)           | 94 (runs: 93, 94, 94) |
+| Performance              | 70 (runs: 70, 70, 76)           | 94 (runs: 94, 93, 94) |
 | Accessibility            | 100                             | 100                   |
 | Best practices           | 100                             | 100                   |
 | SEO                      | 100                             | 100                   |
 | First Contentful Paint   | 3.0 s                           | 0.8 s                 |
-| Largest Contentful Paint | 5.3 s                           | 1.5 s                 |
-| Total Blocking Time      | 90 ms                           | 0 ms                  |
+| Largest Contentful Paint | 5.4 s                           | 1.4 s                 |
+| Total Blocking Time      | 120 ms                          | 20 ms                 |
 | Cumulative Layout Shift  | 0.012                           | 0.018                 |
-| Speed Index              | 3.4 s                           | 1.3 s                 |
+| Speed Index              | 5.1 s                           | 1.5 s                 |
 
 Mobile performance is the one I want to improve. The biggest paint is the hero painting, and
-Lighthouse's slow-phone profile punishes every image on the way to it. The big pictures further down
-the page (project cards, tool scenes, the sunrise) are lazy images, and the headline font is
-preloaded. In these runs Lighthouse still counted about 2.3 MB of images on mobile (43 requests,
-2.6 MB in all), so some lazy images are being fetched during the test. That is the next thing to
-look at.
+Lighthouse's slow-phone profile punishes everything on the way to it. These runs counted about
+2.3 MB of images on mobile: the lazy pictures further down were being fetched during the test. Since
+then the page is prerendered into `index.html`, everything below the hero (project pictures and
+their animated lights, the night sky, the tool scenes, the sunrise) waits for the first scroll, and
+phones get smaller project screenshots. Those numbers go in this table once they are measured on
+the live site.
 
 The first load doesn't include Three.js or GSAP. They download after the first scroll or key press,
 and Three.js only on screens wider than 700px with motion allowed and real WebGL.
 
 ### What gets downloaded
 
-| File                              | Size         | Gzip   | When                                                 |
-| --------------------------------- | ------------ | ------ | ---------------------------------------------------- |
-| `index.html` (stylesheet inlined) | 75 kB        | 16 kB  | first load                                           |
-| Main script (React and the page)  | 350 kB       | 96 kB  | first load                                           |
-| GSAP + ScrollTrigger              | 113 kB       | 44 kB  | after the first scroll or key press                  |
-| Three.js fireflies                | 529 kB       | 130 kB | near the story section, wide screens with real WebGL |
-| Fonts (seven woff2 files)         | 213 kB total |        | first load                                           |
-| Images (44 webp files)            | 2.8 MB total |        | hero and first screens at once, the rest lazily      |
+| File                             | Size            | Gzip   | When                                                    |
+| -------------------------------- | --------------- | ------ | ------------------------------------------------------- |
+| `index.html` (prerendered page)  | 252 kB          | 42 kB  | first load                                              |
+| Main script (React and the page) | 273 kB          | 83 kB  | first load                                              |
+| Tool scenes and work card lights | 3 to 14 kB each |        | after the first scroll or key press                     |
+| GSAP + ScrollTrigger             | 113 kB          | 44 kB  | after the first scroll or key press                     |
+| Three.js fireflies               | 529 kB          | 130 kB | near the story section, wide screens with real WebGL    |
+| Fonts (seven woff2 files)        | 213 kB total    |        | first load                                              |
+| Images (49 webp files)           | 3.2 MB total    |        | hero and About at once, the rest after the first scroll |
 
-The whole `dist/` folder is 4.3 MB.
+The whole `dist/` folder is 4.8 MB. The five extra pictures are the phone copies of the screenshots.
 
 ### Accessibility
 

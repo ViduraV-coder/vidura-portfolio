@@ -30,6 +30,12 @@ export default function Work() {
         <ChapterIntro chapter={chapter} caption={COPY.work.caption}>
           Things I've <em>built</em>
         </ChapterIntro>
+        <p
+          data-reveal
+          className="mt-4 text-[17px] leading-[1.6] text-haze [text-shadow:0_1px_8px_rgba(5,8,24,0.9)]"
+        >
+          {COPY.work.lead}
+        </p>
       </div>
 
       {/* also the container the cards size against (@container/work). in slider mode the row runs out to the
