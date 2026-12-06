@@ -18,13 +18,11 @@ function httpsLink(value) {
 const BOOKING_PAGE = 'https://calendly.com/viduvish97/15-min-meeting';
 
 export const SITE = {
-  name: 'Vidura Gam Hewage',
+  name: 'Vidura Vishwanath',
   email: 'hello@viduvish.dev',
   year: 2026,
   github: 'https://github.com/ViduraV-coder',
   linkedin: 'https://linkedin.com/in/vidura-vishwanath',
-  // the pdf lives in public/, swap the file and the link stays valid
-  cv: `${import.meta.env.BASE_URL}Vidura-Gam-Hewage-CV.pdf`,
   // my calendly page. for another calendar (cal.com, a google appointment page...) set
   // VITE_BOOKING_URL=https://... in .env or the host's settings and that wins. set BOOKING_PAGE to ''
   // and the button opens a pre-written email instead
@@ -64,8 +62,8 @@ export const BOOK_CALL = SITE.booking
 
 export const NAV = [
   { href: '#work', label: 'Work' },
+  { href: '#services', label: 'Services' },
   { href: '#about', label: 'About' },
-  { href: '#toolkit', label: 'Toolkit' },
   { href: '#journey', label: 'Journey' },
   { href: '#charities', label: 'Charities' },
 ];
@@ -74,15 +72,15 @@ export const NAV_CTA = { href: '#contact', label: "Let's talk" };
 
 export const HERO = {
   badge: 'TAKING ON NEW PROJECTS',
-  lead: 'Full-stack developer in London. I build fast websites and web apps, and I like motion, 3D and late-night debugging.',
+  lead: "Websites for small businesses and charities that bring in enquiries, sales and supporters. I'm a freelance full-stack developer in London, and I build every site myself.",
   primary: { href: '#work', label: 'See my work' },
-  secondary: { label: 'Book a 15-min call' },
+  secondary: { label: 'Book a free 15-minute call' },
   cue: 'SCROLL',
 };
 
 export const ABOUT = {
   eyebrow: '01 - ABOUT',
-  lead: "I'm a full-stack developer with more than five years of building and shipping responsive web apps in Next.js, React, Node.js and Supabase. I take client projects on alone, from the first requirements call to launch, and I like sweating the small details.",
+  lead: "I'm a freelance full-stack developer with more than five years of building websites and web apps. I work with small businesses and charities and I do every project myself, from the first call to launch, so you always talk to the person building your site. I like sweating the small details.",
   stats: [
     { value: '5+ yrs', label: 'building for the web' },
     { value: 'London', label: "where I'm based" },
@@ -93,16 +91,115 @@ export const ABOUT = {
 // the small label above each heading
 export const CHAPTERS = {
   work: { eyebrow: '02 - SELECTED WORK' },
-  toolkit: { eyebrow: '03 - TOOLKIT' },
-  journey: { eyebrow: '04 - JOURNEY' },
-  charities: { eyebrow: '05 - GOOD CAUSES' },
-  contact: { eyebrow: '06 - SAY HELLO' },
+  services: { eyebrow: '03 - SERVICES' },
+  toolkit: { eyebrow: '04 - TOOLKIT' },
+  journey: { eyebrow: '05 - JOURNEY' },
+  charities: { eyebrow: '06 - GOOD CAUSES' },
+  contact: { eyebrow: '07 - SAY HELLO' },
 };
 
 export const COPY = {
   work: {
     caption:
       'The valley switches its lights on, one window at a time. Each one is something I built.',
+  },
+  // prices are "from" figures; every project still gets a fixed quote after the call
+  services: {
+    caption: 'The workshop door, with the prices chalked on it.',
+    lead: 'Websites for small businesses and charities. Every project gets a fixed quote after a free 15-minute call, so you know the full price before anything starts.',
+    packages: [
+      {
+        name: 'Starter website',
+        price: '£1,400',
+        line: 'For a new business, or a first proper site.',
+        items: [
+          'Up to 5 pages',
+          'Contact form to your inbox',
+          'Works on phones, tablets and desktops',
+          'Basic SEO',
+          'Launched on your domain',
+        ],
+      },
+      {
+        name: 'Online shop',
+        price: '£2,500',
+        line: 'Sell your products online.',
+        items: [
+          'WooCommerce or Shopify',
+          'Products, categories and cart',
+          'Card payments',
+          'Add products yourself after launch',
+        ],
+        like: 'Like Imedra Healthcare',
+      },
+      {
+        name: 'Business website',
+        price: '£2,800',
+        line: 'For service businesses that run on enquiries.',
+        items: [
+          'A page for each service',
+          'Enquiry and booking forms',
+          'Leads sent to your CRM or inbox',
+          'WhatsApp and online booking',
+        ],
+        like: "Like Purehydro and St. Anthony's",
+      },
+    ],
+    extras: [
+      {
+        name: 'Bigger builds',
+        price: 'Quoted per project, usually from £7,000',
+        text: 'Custom web apps, and sites that connect to the systems you already use. Like Fletching Logistics.',
+      },
+      {
+        name: 'Care plan',
+        price: '£90 a month',
+        text: 'Updates, backups, security checks and up to 2 hours of changes every month.',
+      },
+    ],
+    stepsTitle: 'How it works',
+    steps: [
+      { title: 'Free call', text: '15 minutes about your business and what the site needs to do.' },
+      { title: 'Fixed quote', text: "The price, what's included and a launch date. 50% to start." },
+      {
+        title: 'Build',
+        text: 'Two rounds of changes are included. The timeline starts when your content arrives.',
+      },
+      {
+        title: 'Launch and care',
+        text: 'Live on your domain, the last 50% due, then the care plan if you want it.',
+      },
+    ],
+    terms:
+      "50% to start · 50% at launch · The site is yours once it's paid for · Hosting and your domain stay in your name",
+    charityLink: 'Charities get 40% off',
+    faqTitle: 'Questions people ask',
+    faq: [
+      {
+        q: 'How long does a site take?',
+        a: 'Most small sites take 2 to 4 weeks from the day your content arrives. A shop, or a site with bookings and a CRM, takes a little longer. You get a launch date in the quote.',
+      },
+      {
+        q: 'What do you need from me?',
+        a: "Your words, photos and logo, and access to anything the site connects to. If you don't have words yet, I'll send you a simple list of what each page needs.",
+      },
+      {
+        q: 'Who owns the site?',
+        a: "You do, once it's paid for. The domain, the hosting and every account are in your name.",
+      },
+      {
+        q: 'Can I change things myself?',
+        a: 'Yes. Webflow, WordPress and Shopify sites come with a short walkthrough, so you can change text and photos. For anything bigger there is the care plan, or I quote it.',
+      },
+      {
+        q: 'What does hosting cost?',
+        a: 'It depends on the platform, and you pay the provider directly. I give you the exact cost in the quote, so there are no surprises later.',
+      },
+      {
+        q: 'Do you only work in London?',
+        a: 'No. Everything works over video calls and email, so you can be anywhere.',
+      },
+    ],
   },
   toolkit: {
     caption: 'Lanterns drift up from the workshop. Every one carries a tool I reach for.',
@@ -113,7 +210,7 @@ export const COPY = {
   },
   charities: {
     caption: 'A lamp left on in the village hall window.',
-    lead: "I build websites for charities and community groups, and I charge them much less than I would a business. If that's you, tell me what you need and I'll send you a reduced quote.",
+    lead: "I build websites for charities and community groups, and they get 40% off every package. If that's you, tell me what you need and I'll send you a quote.",
     steps: [
       {
         title: 'Tell me about your group',
@@ -121,7 +218,7 @@ export const COPY = {
       },
       {
         title: 'I send a reduced quote',
-        text: "Registered charities, and volunteer groups that aren't registered, pay much less than my usual rate.",
+        text: "Registered charities, and volunteer groups that aren't registered, get 40% off my usual prices.",
       },
       {
         title: 'We get building',
@@ -132,10 +229,9 @@ export const COPY = {
   },
   contact: {
     caption: 'First light, and the cat slept through all of it.',
-    lead: "I'm taking on new client projects and I'm open to the right full-time role. Tell me what you're building.",
-    book: 'Book a 15-minute call',
+    lead: "Tell me about your business or charity and what you need, and we'll work out a fixed price on a short call.",
+    book: 'Book a free 15-minute call',
     or: 'or write to me directly',
-    cv: 'Download CV',
     copy: 'Copy',
     copied: 'Copied!',
     copyFailed: 'Press Ctrl or Cmd + C',
@@ -146,5 +242,4 @@ export const FOOTER = {
   paintedWith: 'Painted with',
   stack: ['React', 'Three.js', 'GSAP', 'Tailwind'],
   backToTop: 'Back to top ↑',
-  optimized: 'Optimized with Claude',
 };

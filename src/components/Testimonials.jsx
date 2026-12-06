@@ -1,6 +1,6 @@
 import { SHOW_TESTIMONIALS, TESTIMONIALS } from '../data/testimonials';
 
-// "what people say" section, data in data/testimonials.js. client quote first and bigger, colleagues under it.
+// "what clients say" section, data in data/testimonials.js. the first client quote is shown bigger.
 // hidden completely while SHOW_TESTIMONIALS is false. once on, a card only shows if it has a name
 // (empty ones are dashed boxes in dev)
 export default function Testimonials() {
@@ -19,7 +19,7 @@ export default function Testimonials() {
         data-reveal
         className="mt-3 font-display text-[clamp(28px,3vw,38px)] leading-[1.1] font-medium text-balance text-cream [text-shadow:0_1px_12px_rgba(6,10,40,0.7)]"
       >
-        What people say
+        What clients say
       </h3>
 
       <div className="mt-7 grid grid-cols-2 gap-4 max-ph:grid-cols-1">

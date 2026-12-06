@@ -1,9 +1,8 @@
-import { ABOUT, COPY, SITE } from '../data/site';
+import { ABOUT } from '../data/site';
 import AboutBackdrop from './art/AboutBackdrop';
 import AboutBadge from './art/AboutBadge';
 import AboutPortrait from './art/AboutPortrait';
 import { Eyebrow, SectionTitle } from './ui/ChapterIntro';
-import { GHOST_BUTTON } from './ui/classes';
 
 export default function About() {
   return (
@@ -45,9 +44,6 @@ export default function About() {
             </div>
           ))}
         </div>
-        <a data-reveal className={`mt-6 inline-block ${GHOST_BUTTON}`} href={SITE.cv} download>
-          {COPY.contact.cv} (PDF) ↓
-        </a>
       </div>
     </section>
   );

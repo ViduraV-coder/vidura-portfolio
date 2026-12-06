@@ -14,8 +14,8 @@ const shot = (slug) => {
 
 // optional per project:
 //   delivered  short list of what was built, shown under the description
-//   result     a figure the client has confirmed, e.g. 'Enquiries up 40% in 3 months'. leave it out
-//              until there is one, the card adds a "Result" line by itself when it is filled in
+//   result     what the site did for the client, as they told it (a figure only once they confirm one).
+//              null until there is one, the card adds a "Result" line by itself when it is filled in
 //   wip        what is still being built, e.g. 'Community forum and events to come'. adds a "Work in
 //              progress" marker to the card, leave it out once the site is finished
 // wide screens use a 12-column grid and `span` is how many columns a card takes: two cards share a row
@@ -56,7 +56,7 @@ export const PROJECTS = [
       'Enquiries routed into the CRM',
       'Data handling on Supabase',
     ],
-    result: null,
+    result: 'More reach and more sales than before',
     tags: ['Webflow', 'GoHighLevel', 'Supabase', 'JavaScript'],
     backdrop: IMG.workPurehydro,
     backdropPosition: '72% 50%',
@@ -78,7 +78,7 @@ export const PROJECTS = [
       'Shipment tracking and quote forms',
       'Lead routing across 3 tools',
     ],
-    result: null,
+    result: 'More reach and more sales than before',
     tags: ['Webflow', 'GoHighLevel', 'Supabase', 'Make'],
     backdrop: IMG.workFletching,
     backdropPosition: '50% 50%',
@@ -100,7 +100,7 @@ export const PROJECTS = [
       'A partners page',
       'Custom JavaScript on WooCommerce',
     ],
-    result: null,
+    result: 'More reach and more sales than before',
     tags: ['WordPress', 'WooCommerce', 'JavaScript'],
     backdrop: IMG.workImedra,
     backdropPosition: '50% 50%',
@@ -118,7 +118,8 @@ export const PROJECTS = [
     url: 'https://natyadarshitha.com',
     desc: 'A WordPress site about Bharatanatyam, the classical Indian dance form.',
     delivered: ['Theory and practice sections', 'Blog and learning resources', 'Photo gallery'],
-    result: null,
+    result:
+      'There was no site like it. Now Bharatanatyam can be learnt online, theory and practice in one place',
     tags: ['WordPress'],
     backdrop: IMG.workNatya,
     backdropPosition: '50% 100%', // the dancer and the rangoli are at the bottom of the painting
@@ -141,7 +142,8 @@ export const PROJECTS = [
       'Contact form with a consent step and a thank-you page',
       'Plain-English privacy policy and a custom 404',
     ],
-    result: null,
+    result:
+      'A hub where people affected by power of attorney abuse can reach out and find each other',
     wip: 'Community forum and events to come',
     tags: ['Framer', 'Custom React components'],
     backdrop: IMG.workWillpower,

@@ -17,6 +17,18 @@ export const DECOR = {
     ],
     lanterns: [],
   },
+  services: {
+    foliage: [
+      { side: 'right', top: '8%', width: 260, delay: -2, img: 'foliageR1' },
+      { side: 'left', top: '64%', width: 250, delay: -5, img: 'foliageL1' },
+    ],
+    sparks: [
+      { left: '6%', top: '30%', width: 58, offset: -11, delay: -9, dx: 18 },
+      { left: '94%', top: '70%', width: 62, offset: -12, delay: -19, dx: -20 },
+      { left: '50%', top: '97%', width: 48, offset: -9, delay: -27, dx: 14 },
+    ],
+    lanterns: [],
+  },
   toolkit: {
     foliage: [
       { side: 'right', top: '5%', width: 290, delay: -2, img: 'foliageR2' },

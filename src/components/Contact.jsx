@@ -4,6 +4,7 @@ import { CHAPTERS, COPY, FOOTER, SITE } from '../data/site';
 import ContactBackdrop from './art/ContactBackdrop';
 import ChapterIntro from './ui/ChapterIntro';
 import BookCall from './ui/BookCall';
+import CalendarIcon from './ui/CalendarIcon';
 import { GHOST_BUTTON } from './ui/classes';
 
 export default function Contact() {
@@ -43,20 +44,12 @@ export default function Contact() {
           data-reveal
           className="mt-9 inline-flex items-center gap-3 rounded-full bg-accent px-8 py-[18px] text-[18px] font-bold text-ink shadow-[0_16px_36px_-14px_rgba(255,181,71,0.6)]"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="2.5" y="4" width="15" height="13.5" rx="3" stroke="#120F26" strokeWidth="2" />
-            <path
-              d="M2.5 8.5H17.5M6.5 2.5V5.5M13.5 2.5V5.5"
-              stroke="#120F26"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <CalendarIcon />
           {COPY.contact.book}
         </BookCall>
         <div
           data-reveal
-          className="mx-auto mt-6 w-fit rounded-full bg-[rgba(44,12,58,0.55)] px-4 py-1.5 font-mono text-[12px] tracking-[0.14em] text-white uppercase [text-shadow:0_1px_2px_rgba(44,12,58,0.4),0_0_16px_rgba(44,12,58,0.5)]"
+          className="mx-auto mt-6 w-fit rounded-full bg-[rgba(30,8,44,0.85)] px-4 py-1.5 font-mono text-[13px] tracking-[0.14em] text-white uppercase [text-shadow:0_1px_2px_rgba(44,12,58,0.4),0_0_16px_rgba(44,12,58,0.5)]"
         >
           {COPY.contact.or}
         </div>
@@ -96,9 +89,6 @@ export default function Contact() {
           >
             LinkedIn ↗
           </a>
-          <a className={GHOST_BUTTON} href={SITE.cv} download>
-            {COPY.contact.cv} ↓
-          </a>
         </div>
       </div>
 
@@ -108,7 +98,6 @@ export default function Contact() {
           <span>
             © {SITE.year} {SITE.name}
           </span>
-          <span>{FOOTER.optimized}</span>
         </span>
         <span className="flex flex-wrap items-center gap-2">
           <span>{FOOTER.paintedWith}</span>

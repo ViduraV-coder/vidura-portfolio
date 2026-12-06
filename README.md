@@ -1,10 +1,11 @@
-# Vidura Gam Hewage - Portfolio
+# Vidura Vishwanath - Portfolio
 
 [![CI](https://github.com/ViduraV-coder/vidura-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ViduraV-coder/vidura-portfolio/actions/workflows/ci.yml)
 
 My portfolio. It's one long page that starts in a painted night room, goes down through Work,
-Toolkit and Journey, and ends at sunrise over the city. I'm a freelance full-stack developer in
-London, and this is where clients and recruiters can see what I've built and get in touch.
+Services, Toolkit and Journey, and ends at sunrise over the city. I'm a freelance web developer in
+London building websites for small businesses and charities, and this is where clients can see what
+I've built, what it costs and how to get in touch.
 
 Live at <https://viduvish.dev>
 
@@ -12,19 +13,21 @@ Live at <https://viduvish.dev>
 
 ## What's on the page
 
-- Hero: a painted, lamplit attic with animated lights and a "Book a 15-minute call" button. The
+- Hero: a painted, lamplit attic with animated lights and a "Book a free 15-minute call" button. The
   underline in the heading draws itself and the green dot in the badge pulses
 - About: a short intro with an animated portrait
 - Work: six projects with real screenshots that scroll on hover, a list of what I delivered on
-  each, a few numbers from my CV, a client quote and quotes from two colleagues. On tablets and
+  each and what it did for the client, a few numbers and a client quote. On tablets and
   phones (1000px and narrower) the projects become one row you swipe through, with arrows and a
   counter, so the page doesn't get longer as I add more
-- Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
-  integrations)
-- Journey: study and work as a timeline that draws itself as you scroll
-- Good causes: charities and community groups get a much lower rate. Three short steps and two
+- Services: packages with "from" prices (starter site, online shop, business site, bigger builds and
+  a monthly care plan), how a project runs in four steps, the payment terms and a short FAQ
+- Toolkit: one compact panel with the five areas I work in (frontend, backend, cloud and tooling,
+  motion and 3D, CMS and integrations)
+- Journey: four short stops, study to freelance, as a timeline that draws itself as you scroll
+- Good causes: charities and volunteer groups get 40% off every package. Three short steps and two
   buttons, one to book a call and one that opens an email already set up for a charity enquiry
-- Contact: book a call, copy my email, GitHub, LinkedIn and the CV
+- Contact: book a call, copy my email, GitHub and LinkedIn
 
 There's also a custom 404 page, `robots.txt`, `sitemap.xml`, a link preview image, structured data
 (JSON-LD) and a plain fallback for when JavaScript is off. It works from 320px phones up to 4K and
@@ -78,7 +81,7 @@ public/              copied as they are to the site root
   robots.txt           crawler rules and the sitemap address
   sitemap.xml          the sitemap
   _headers             caching and security headers (read by Cloudflare)
-  Vidura-Gam-Hewage-CV.pdf, favicon.svg, og.jpg
+  favicon.svg, og.jpg
 scripts/smoke.mjs    post-deploy health check (files, headers, certificate)
 src/
   data/                all the words and numbers, start here (site, work, results, journey, toolkit ...)
@@ -96,14 +99,16 @@ src/
   as `null` until a client confirms a number, then put in a short line like `'Orders up 40%'`.
   A site that is still being built can have a `wip` line (WillPower Alliance has one), which adds a
   "Work in progress" marker to its card. Delete the line once the site is finished.
-- Numbers under the projects: `src/data/results.js` (right now these are the figures from my CV)
+- Prices, packages, how-it-works steps and the FAQ: `COPY.services` in `src/data/site.js`
+- Numbers under the projects: `src/data/results.js`
 - Screenshots: `src/assets/shots/<slug>.webp`, named after the project's slug in `work.js`
   (`st-anthonys`, `purehydro`, `fletching`, `imedra`, `natyadarshitha`, `willpower`). Use the whole
   home page as one tall picture, about 1440px wide. The card scrolls through it on hover.
-- Testimonials: `src/data/testimonials.js`. The client quote (Matthew Breakwell, WillPower Alliance)
-  is the big full-width card on top and two colleague quotes sit under it. A card with no quote or
-  name stays hidden. Set `SHOW_TESTIMONIALS` to `false` to hide the whole section.
-- CV: replace `public/Vidura-Gam-Hewage-CV.pdf` with a file of the same name
+- Testimonials: `src/data/testimonials.js`, clients only. The first quote (Matthew Breakwell,
+  WillPower Alliance) is the big full-width card; new client quotes go under it. A card with no
+  quote or name stays hidden. Set `SHOW_TESTIMONIALS` to `false` to hide the whole section.
+- Link preview image: `public/og.jpg` is a 1200 x 630 screenshot of the hero. Retake it after a
+  change to the hero or the name.
 - Accent colour: one variable at the top of `src/styles/base.css`
 - Domain: the addresses in `index.html`, `public/robots.txt` and `public/sitemap.xml` point at
   `https://viduvish.dev`. If the domain changes, search for it and replace every match.
@@ -126,7 +131,8 @@ After a deploy, check it:
 npm run smoke -- https://viduvish.dev
 ```
 
-That checks the home page and every file it links to, the CV, `robots.txt`, `sitemap.xml`, the 404
+That checks the home page and every file it links to, that the old CV address is gone, `robots.txt`,
+`sitemap.xml`, the 404
 page, the security headers, caching and (on https) the certificate, the http to https redirect and
 HSTS. It exits with code 1 if anything fails. If you run it against `npm run preview` the header
 checks will fail, because only Cloudflare applies `_headers`.
@@ -144,7 +150,9 @@ Lighthouse was run on 5 December 2026 against the live site, `https://viduvish.d
 machine, so these are lab numbers over a real network and will move between runs. The
 download sizes are from the production build on the same day. The accessibility and behaviour checks
 below were run on 1 November 2026, and the work slider and the new card text on 3 December 2026
-(axe, keyboard, swipe, contrast, no sideways scroll from 320 to 1920px).
+(axe, keyboard, swipe, contrast, no sideways scroll from 320 to 1920px). The Services section, the
+FAQ and the compact Toolkit were checked with axe on 6 December 2026: 0 violations at desktop and
+phone width, with and without reduced motion.
 
 ### Lighthouse 12.8.2 (median of 3 runs, first load)
 
@@ -220,7 +228,7 @@ The whole `dist/` folder is 4.4 MB.
 These were checked in Chromium (the test scripts are not part of this repo): navigation by mouse,
 touch and keyboard, the mobile menu, the Journey line on tablets and phones (it starts at the first
 dot, runs dot to dot and ends in yellow dots), copying the email (including when the browser blocks
-it), the CV download, the project links, the booking links, the custom cursor, the 404 page, the page
+it), the project links, the booking links, the custom cursor, the 404 page, the page
 with JavaScript switched off, and no console errors or failed requests. I also built it with the
 environment variables unset, valid and invalid. After every deploy `npm run smoke` checks the live
 files, headers and certificate.
@@ -233,5 +241,5 @@ there's no consent banner.
 
 ## Licence
 
-© 2026 Vidura Gam Hewage. All rights reserved. The fonts (Fraunces, Zen Maru Gothic, DM Mono) are
+© 2026 Vidura Vishwanath. All rights reserved. The fonts (Fraunces, Zen Maru Gothic, DM Mono) are
 bundled under the SIL Open Font License, see `src/assets/fonts/`.

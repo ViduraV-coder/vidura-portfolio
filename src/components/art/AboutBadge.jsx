@@ -30,7 +30,7 @@ export default function AboutBadge() {
           />
           <text fontFamily="DM Mono, monospace" fontSize="11.5" fontWeight="500" fill="#120F26">
             <textPath href="#aBadgeO" textLength="389.5" lengthAdjust="spacing">
-              FULL-STACK DEVELOPER • NIGHT OWL •&#160;
+              FREELANCE DEVELOPER • NIGHT OWL •&#160;
             </textPath>
           </text>
         </g>
@@ -45,7 +45,7 @@ export default function AboutBadge() {
           />
           <text fontFamily="DM Mono, monospace" fontSize="9" fontWeight="500" fill="#120F26">
             <textPath href="#aBadgeI" textLength="238.7" lengthAdjust="spacing">
-              LONDON • OPEN TO WORK •&#160;
+              LONDON • TAKING CLIENTS •&#160;
             </textPath>
           </text>
         </g>

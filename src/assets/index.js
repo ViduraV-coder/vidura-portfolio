@@ -24,13 +24,6 @@ import foliageL1 from './img/story/foliageL1.webp';
 import foliageL2 from './img/story/foliageL2.webp';
 import foliageR1 from './img/story/foliageR1.webp';
 import foliageR2 from './img/story/foliageR2.webp';
-import toolFrontend from './img/toolkit/toolFrontend.webp';
-import toolBackend from './img/toolkit/toolBackend.webp';
-import toolCloud from './img/toolkit/toolCloud.webp';
-import toolMotion from './img/toolkit/toolMotion.webp';
-import toolCms from './img/toolkit/toolCms.webp';
-import toolLeaves from './img/toolkit/toolLeaves.webp';
-import toolCat from './img/toolkit/toolCat.webp';
 import workAnthony from './img/work/workAnthony.webp';
 import workFletching from './img/work/workFletching.webp';
 import workImedra from './img/work/workImedra.webp';
@@ -64,13 +57,6 @@ export const IMG = {
   foliageL2,
   foliageR1,
   foliageR2,
-  toolFrontend,
-  toolBackend,
-  toolCloud,
-  toolMotion,
-  toolCms,
-  toolLeaves,
-  toolCat,
   workAnthony,
   workFletching,
   workImedra,

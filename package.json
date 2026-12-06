@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Portfolio site for Vidura Gam Hewage, a freelance full-stack developer in London. React, Vite, Tailwind, Three.js and GSAP.",
-  "author": "Vidura Gam Hewage <hello@viduvish.dev> (https://viduvish.dev)",
+  "description": "Portfolio site for Vidura Vishwanath, a freelance web developer in London building sites for small businesses and charities. React, Vite, Tailwind, Three.js and GSAP.",
+  "author": "Vidura Vishwanath <hello@viduvish.dev> (https://viduvish.dev)",
   "homepage": "https://viduvish.dev",
   "repository": {
     "type": "git",

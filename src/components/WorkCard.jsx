@@ -127,9 +127,11 @@ export default function WorkCard({ project: p, slide }) {
         <div className={`text-[16px] ${layout.desc}`}>{p.desc}</div>
         {p.delivered?.length > 0 && (
           <ul
-            className={`m-0 flex list-none flex-wrap gap-x-3.5 gap-y-0.5 p-0 font-mono text-[12px] leading-[1.55] text-[rgba(243,233,210,0.8)] [text-shadow:0_1px_8px_rgba(5,8,24,0.85)] ${layout.delivered}`}
+            className={`m-0 flex list-none flex-wrap gap-x-3.5 gap-y-0.5 p-0 text-[15px] leading-[1.55] text-[rgba(243,233,210,0.95)] [text-shadow:0_1px_8px_rgba(5,8,24,0.9)] ${layout.delivered}`}
           >
-            <li className="tracking-[0.14em] text-honey uppercase">Delivered</li>
+            <li className="font-mono text-[12px] leading-[1.9] tracking-[0.14em] text-honey uppercase">
+              Delivered
+            </li>
             {p.delivered.map((item) => (
               <li className="before:mr-1.5 before:text-honey before:content-['✓']" key={item}>
                 {item}
@@ -154,11 +156,15 @@ export default function WorkCard({ project: p, slide }) {
             </span>
           </div>
         )}
-        {/* appears once a real figure is added in data/work.js */}
+        {/* what the site did for the client, set in data/work.js */}
         {p.result && (
-          <div className="mt-3 inline-flex items-center gap-2 self-start rounded-full border border-[rgba(255,194,94,0.6)] bg-[rgba(255,194,94,0.12)] px-3 py-1 font-mono text-[12px] text-honey">
-            <span aria-hidden="true">↗</span>
-            {p.result}
+          <div
+            className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] leading-[1.55] ${layout.delivered}`}
+          >
+            <span className="rounded-full bg-amber px-3 py-[3px] font-mono text-[12px] font-bold tracking-[0.08em] text-ink uppercase">
+              Result
+            </span>
+            <span className="text-cream [text-shadow:0_1px_8px_rgba(5,8,24,0.9)]">{p.result}</span>
           </div>
         )}
         {/* in the slider the tags sit at the bottom, so cards of different lengths still line up */}

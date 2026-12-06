@@ -78,7 +78,7 @@ if (home instanceof Error) {
 const html = await home.text();
 check(home.status === 200, 'home page answers 200', `got ${home.status}`);
 check((home.headers.get('content-type') || '').includes('text/html'), 'served as html');
-check(/<title>[^<]*Vidura Gam Hewage/.test(html), 'title has the name in it');
+check(/<title>[^<]*Vidura Vishwanath/.test(html), 'title has the name in it');
 check(/<meta\s+name="description"\s+content="[^"]{60,}/.test(html), 'meta description is there');
 check(
   html.includes('rel="canonical" href="https://viduvish.dev/"'),
@@ -114,9 +114,9 @@ if (script) {
 // other files
 
 section('Files');
+// the site is freelance only, so the old CV is not served any more
 const cv = await get('/Vidura-Gam-Hewage-CV.pdf');
-const cvBytes = Buffer.from(await cv.arrayBuffer());
-check(cv.status === 200 && cvBytes.subarray(0, 4).toString() === '%PDF', 'CV downloads as a pdf');
+check(cv.status === 404, 'the old CV address is gone (404)');
 
 const og = await get('/og.jpg');
 check(

@@ -1,4 +1,4 @@
-// offset staggers the cards up and down, delay offsets each card's bobbing
+// the five groups in the toolkit panel
 export const TOOLS = [
   {
     name: 'Frontend',
@@ -13,9 +13,6 @@ export const TOOLS = [
       'JavaScript (ES6+)',
       'Responsive design',
     ],
-    offset: 0,
-    delay: 0,
-    art: 'Frontend',
   },
   {
     name: 'Backend',
@@ -30,32 +27,20 @@ export const TOOLS = [
       'MongoDB',
       'SQL',
     ],
-    offset: 56,
-    delay: -1.7,
-    art: 'Backend',
   },
   {
     name: 'Cloud and tooling',
     tag: 'Deploys, CI and keeping it up.',
     chips: ['Docker', 'AWS', 'CI/CD', 'Git', 'GitHub', 'Debugging', 'SEO basics'],
-    offset: 18,
-    delay: -3.4,
-    art: 'Cloud',
   },
   {
     name: 'Motion and 3D',
     tag: 'Animation and 3D in the browser.',
     chips: ['Three.js', 'React Three Fiber', 'GSAP', 'Framer Motion'],
-    offset: 0,
-    delay: -5.1,
-    art: 'Motion',
   },
   {
     name: 'CMS and integrations',
     tag: 'CMS builds and lead flows.',
     chips: ['WordPress', 'Shopify', 'Webflow', 'Framer', 'GoHighLevel', 'CRM + API integrations'],
-    offset: 56,
-    delay: -2.6,
-    art: 'Cms',
   },
 ];

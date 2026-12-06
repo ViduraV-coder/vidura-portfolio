@@ -3,25 +3,25 @@ export const JOURNEY = [
   {
     years: '2017 - 2020',
     title: 'BSc Software Engineering',
-    org: 'Plymouth University · NSBM, Sri Lanka',
-    text: 'Graduated with a Second Upper (2:1), then added a Pearson Diploma in Management and IT at Saegis City Campus (2021 - 2022).',
+    org: 'Plymouth University, at NSBM in Sri Lanka',
+    text: 'Where I learnt to build software properly, from the first line of code to a finished product.',
   },
   {
     years: '2021 - 2023',
     title: 'Web Developer',
     org: 'Squarecle, Sri Lanka',
-    text: 'Built and maintained client sites in Next.js and JavaScript, customised WordPress and PHP themes, and fixed production issues, lifting site structure and performance by 20%. Alongside, I ran my own IT repair business.',
+    text: 'Client sites in Next.js, WordPress and PHP, and fixing what broke once they were live. I also ran my own IT repair business.',
   },
   {
     years: '2024 - 2026',
     title: 'Freelance Full-Stack Developer',
     org: 'Tetrad Global · Remote',
-    text: 'Shipped 6 client sites and web apps on Next.js, React, Node.js and Supabase, plus 15+ projects across WordPress, Shopify, Webflow and Framer, with GoHighLevel workflows for leads and bookings. Bug fixes and tuning cut load time by 35%.',
+    text: '6 sites and web apps and 15+ smaller projects, many with lead and booking set-ups for small businesses.',
   },
   {
     years: 'NOW',
-    title: 'Open to client work and full-stack roles',
+    title: 'Taking on client projects',
     org: 'London, UK',
-    text: 'Taking on new projects, or joining a team where I can own a feature end to end.',
+    text: 'Websites for small businesses and charities, built and looked after by me from the first call to launch.',
   },
 ];

@@ -4,9 +4,9 @@ export const RESULTS = [
   {
     value: '35%',
     label: 'faster load time after bug fixing and tuning',
-    where: 'Tetrad Global, 2024 - 26',
+    where: 'Speed and bug fixing',
   },
-  { value: '20%', label: 'better site structure and performance', where: 'Squarecle, 2021 - 23' },
+  { value: '20%', label: 'better site structure and performance', where: 'Site restructures' },
   {
     value: '6',
     label: 'client sites and web apps launched end to end',
