@@ -2,8 +2,10 @@ import { COPY, SITE } from '../data/site';
 
 const F = COPY.contact.form;
 
+// box-border: the page has no tailwind reset, so without it the padding and border would sit outside
+// w-full and push the boxes past the form's edge
 const FIELD =
-  'mt-1.5 w-full rounded-2xl border border-[rgba(255,255,255,0.22)] bg-[rgba(10,14,40,0.55)] px-4 py-3 font-body text-[16px] text-cream outline-none [transition:border-color_0.2s] placeholder:text-[rgba(243,233,210,0.5)] focus:border-honey';
+  'mt-1.5 box-border w-full rounded-2xl border border-[rgba(255,255,255,0.22)] bg-[rgba(10,14,40,0.55)] px-4 py-3 font-body text-[16px] text-cream outline-none [transition:border-color_0.2s] placeholder:text-[rgba(243,233,210,0.5)] focus:border-honey';
 const LABEL = 'block text-left text-[14px] font-bold text-[#fff5e2]';
 
 // no server behind this: on send it builds an email from the answers and opens the visitor's own email
