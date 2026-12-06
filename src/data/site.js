@@ -111,10 +111,11 @@ export const COPY = {
     packages: [
       {
         name: 'Starter website',
-        price: '£1,400',
-        line: 'For a new business, or a first proper site.',
+        price: '£500 - £1,400',
+        range: true,
+        line: '£500 for a one-page site, with a contact form to your inbox, working on phones, launched on your domain. Up to £1,400 for five pages.',
         items: [
-          'Up to 5 pages',
+          'One page, or up to 5 pages',
           'Contact form to your inbox',
           'Works on phones, tablets and desktops',
           'Basic SEO',
@@ -123,7 +124,7 @@ export const COPY = {
       },
       {
         name: 'Business website',
-        price: '£2,500',
+        price: '£1,800',
         line: 'For service businesses that run on enquiries.',
         items: [
           'A page for each service',
@@ -135,7 +136,7 @@ export const COPY = {
       },
       {
         name: 'Online shop',
-        price: '£2,800',
+        price: '£2,200',
         line: 'Sell your products online.',
         items: [
           'WooCommerce or Shopify',
@@ -149,13 +150,13 @@ export const COPY = {
     extras: [
       {
         name: 'Bigger builds',
-        price: 'Quoted per project, usually from £7,000',
+        price: 'Quoted per project, usually from £5,000',
         text: 'Custom web apps, and sites that connect to the systems you already use. Like Fletching Logistics.',
       },
       {
         name: 'Care plan',
-        price: '£90 a month',
-        text: 'Updates, backups, security checks and up to 2 hours of changes every month.',
+        price: '£60 a month',
+        text: 'Updates, backups, security checks and up to 1 hour of changes every month.',
       },
     ],
     stepsTitle: 'How it works',
@@ -173,7 +174,7 @@ export const COPY = {
     ],
     terms:
       "50% to start · 50% at launch · No VAT to add, I'm not VAT registered · The site is yours once it's paid for · Hosting and your domain stay in your name",
-    charityLink: 'Charities get 40% off',
+    charityLink: 'Charities get 20% off',
     faqTitle: 'Questions people ask',
     faq: [
       {
@@ -211,7 +212,7 @@ export const COPY = {
   },
   charities: {
     caption: 'A lamp left on in the village hall window.',
-    lead: "I build websites for charities and community groups, and they get 40% off every package. If that's you, tell me what you need and I'll send you a quote.",
+    lead: "I build websites for charities and community groups, and they get 20% off every package. If that's you, tell me what you need and I'll send you a quote.",
     steps: [
       {
         title: 'Tell me about your group',
@@ -219,7 +220,7 @@ export const COPY = {
       },
       {
         title: 'I send a reduced quote',
-        text: "Registered charities, and volunteer groups that aren't registered, get 40% off my usual prices.",
+        text: "Registered charities, and volunteer groups that aren't registered, get 20% off my usual prices.",
       },
       {
         title: 'We get building',
@@ -249,13 +250,14 @@ export const COPY = {
       ],
       budget: 'Rough budget',
       budgets: [
-        'Under £1,500',
-        '£1,500 - £3,000',
-        '£3,000 - £7,000',
-        '£7,000 or more',
+        'Under £1,000',
+        '£1,000 - £2,000',
+        '£2,000 - £5,000',
+        '£5,000 or more',
         'Not sure yet',
       ],
-      charity: "We're a charity or volunteer group",
+      // the no-break space keeps "(20% off)" on one line
+      charity: "We're a charity or volunteer group (20% off)",
       message: 'Tell me a bit about it',
       send: 'Write the email',
       note: 'Opens your email app with this filled in, ready to send.',

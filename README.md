@@ -28,7 +28,7 @@ Live at <https://viduvish.dev>
   integrations), each as an arched card with its own animated scene. On phones the arches stand in
   one row you swipe through, like the work cards
 - Journey: four short stops, study to freelance, as a timeline that draws itself as you scroll
-- Good causes: charities and volunteer groups get 40% off every package. Three short steps and two
+- Good causes: charities and volunteer groups get 20% off every package. Three short steps and two
   buttons, one to book a call and one that opens an email already set up for a charity enquiry
 - Contact: book a call, a short enquiry form (it opens your own email app with the answers filled
   in, nothing is sent to a server), copy my email, GitHub and LinkedIn

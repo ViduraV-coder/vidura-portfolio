@@ -47,7 +47,7 @@ export default function EnquiryForm() {
       org && `Business or charity: ${org}`,
       `What I need: ${value('need')}`,
       `Rough budget: ${value('budget')}`,
-      charity && "We're a charity or volunteer group.",
+      charity && "We're a charity or volunteer group, so the 20% charity discount applies.",
     ].filter(Boolean);
     const body = ['Hi Vidura,', '', value('message'), '', ...details].join('\n');
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

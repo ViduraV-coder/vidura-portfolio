@@ -39,9 +39,12 @@ export default function Services() {
                 {p.name}
               </h3>
               <p className="mt-2.5 font-display text-[38px] leading-none font-medium text-amber">
-                <span className="mr-2 font-mono text-[13px] tracking-[0.08em] text-haze uppercase">
-                  from
-                </span>
+                {/* a package priced as a range (range: true) skips the "from" */}
+                {!p.range && (
+                  <span className="mr-2 font-mono text-[13px] tracking-[0.08em] text-haze uppercase">
+                    from
+                  </span>
+                )}
                 {p.price}
               </p>
               <p className="mt-3 text-[15px] leading-[1.55] text-haze">{p.line}</p>
