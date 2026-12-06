@@ -8,6 +8,30 @@ const FIELD =
   'mt-1.5 box-border w-full rounded-2xl border border-[rgba(255,255,255,0.22)] bg-[rgba(10,14,40,0.55)] px-4 py-3 font-body text-[16px] text-cream outline-none [transition:border-color_0.2s] placeholder:text-[rgba(243,233,210,0.5)] focus:border-honey';
 const LABEL = 'block text-left text-[14px] font-bold text-[#fff5e2]';
 
+// the browser's own dropdown arrow sits against the edge and padding doesn't move it everywhere (iOS Safari),
+// so it is hidden and this chevron sits 16px in, with room left for it in the text
+function Select({ children, ...props }) {
+  return (
+    <span className="relative block">
+      <select className={`${FIELD} cursor-pointer appearance-none pr-12`} {...props}>
+        {children}
+      </select>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-4 mt-[3px] size-4 -translate-y-1/2 text-honey"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 6l4 4 4-4" />
+      </svg>
+    </span>
+  );
+}
+
 // no server behind this: on send it builds an email from the answers and opens the visitor's own email
 // app (the CSP's form-action 'self' would block a mailto: action, so it is done in script)
 export default function EnquiryForm() {
@@ -45,19 +69,19 @@ export default function EnquiryForm() {
       </label>
       <label className={LABEL}>
         {F.need}
-        <select className={FIELD} name="need" defaultValue={F.needs[0]}>
+        <Select name="need" defaultValue={F.needs[0]}>
           {F.needs.map((n) => (
             <option key={n}>{n}</option>
           ))}
-        </select>
+        </Select>
       </label>
       <label className={LABEL}>
         {F.budget}
-        <select className={FIELD} name="budget" defaultValue={F.budgets[F.budgets.length - 1]}>
+        <Select name="budget" defaultValue={F.budgets[F.budgets.length - 1]}>
           {F.budgets.map((b) => (
             <option key={b}>{b}</option>
           ))}
-        </select>
+        </Select>
       </label>
       <label className={`${LABEL} col-span-full`}>
         {F.message}
