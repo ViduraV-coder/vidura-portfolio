@@ -22,8 +22,8 @@ Live at <https://viduvish.dev>
   counter, so the page doesn't get longer as I add more
 - Services: packages with "from" prices (starter site, online shop, business site, bigger builds and
   a monthly care plan), how a project runs in four steps, the payment terms and a short FAQ
-- Toolkit: one compact panel with the five areas I work in (frontend, backend, cloud and tooling,
-  motion and 3D, CMS and integrations)
+- Toolkit: the five areas I work in (frontend, backend, cloud and tooling, motion and 3D, CMS and
+  integrations), each as an arched card with its own animated scene
 - Journey: four short stops, study to freelance, as a timeline that draws itself as you scroll
 - Good causes: charities and volunteer groups get 40% off every package. Three short steps and two
   buttons, one to book a call and one that opens an email already set up for a charity enquiry
@@ -151,7 +151,7 @@ machine, so these are lab numbers over a real network and will move between runs
 download sizes are from the production build on the same day. The accessibility and behaviour checks
 below were run on 1 November 2026, and the work slider and the new card text on 3 December 2026
 (axe, keyboard, swipe, contrast, no sideways scroll from 320 to 1920px). The Services section, the
-FAQ and the compact Toolkit were checked with axe on 6 December 2026: 0 violations at desktop and
+FAQ and the Toolkit cards were checked with axe on 6 December 2026: 0 violations at desktop and
 phone width, with and without reduced motion.
 
 ### Lighthouse 12.8.2 (median of 3 runs, first load)
@@ -170,7 +170,7 @@ phone width, with and without reduced motion.
 
 Mobile performance is the one I want to improve. The biggest paint is the hero painting, and
 Lighthouse's slow-phone profile punishes every image on the way to it. The big pictures further down
-the page (project cards, the sunrise) are lazy images, and the headline font is
+the page (project cards, tool scenes, the sunrise) are lazy images, and the headline font is
 preloaded. In these runs Lighthouse still counted about 2.3 MB of images on mobile (43 requests,
 2.6 MB in all), so some lazy images are being fetched during the test. That is the next thing to
 look at.
@@ -182,14 +182,14 @@ and Three.js only on screens wider than 700px with motion allowed and real WebGL
 
 | File                              | Size         | Gzip   | When                                                 |
 | --------------------------------- | ------------ | ------ | ---------------------------------------------------- |
-| `index.html` (stylesheet inlined) | 74 kB        | 16 kB  | first load                                           |
-| Main script (React and the page)  | 292 kB       | 88 kB  | first load                                           |
+| `index.html` (stylesheet inlined) | 75 kB        | 16 kB  | first load                                           |
+| Main script (React and the page)  | 350 kB       | 96 kB  | first load                                           |
 | GSAP + ScrollTrigger              | 113 kB       | 44 kB  | after the first scroll or key press                  |
 | Three.js fireflies                | 529 kB       | 130 kB | near the story section, wide screens with real WebGL |
 | Fonts (seven woff2 files)         | 213 kB total |        | first load                                           |
-| Images (37 webp files)            | 2.6 MB total |        | hero and first screens at once, the rest lazily      |
+| Images (44 webp files)            | 2.8 MB total |        | hero and first screens at once, the rest lazily      |
 
-The whole `dist/` folder is 4.0 MB.
+The whole `dist/` folder is 4.3 MB.
 
 ### Accessibility
 
