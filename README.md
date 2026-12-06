@@ -146,7 +146,7 @@ policy.
 
 ## Test results
 
-Lighthouse was run on 5 December 2026 against the live site, `https://viduvish.dev`, from my own
+Lighthouse was run on 6 December 2026 against the live site, `https://viduvish.dev`, from my own
 machine, so these are lab numbers over a real network and will move between runs. The
 download sizes are from the production build on the same day. The accessibility and behaviour checks
 below were run on 1 November 2026, and the work slider and the new card text on 3 December 2026
@@ -158,21 +158,21 @@ phone width, with and without reduced motion.
 
 |                          | Mobile (slow 4G, 4x slower CPU) | Desktop               |
 | ------------------------ | ------------------------------- | --------------------- |
-| Performance              | 74 (runs: 73, 76, 74)           | 94 (runs: 94, 90, 95) |
+| Performance              | 74 (runs: 72, 75, 74)           | 94 (runs: 93, 94, 94) |
 | Accessibility            | 100                             | 100                   |
 | Best practices           | 100                             | 100                   |
 | SEO                      | 100                             | 100                   |
-| First Contentful Paint   | 2.7 s                           | 0.6 s                 |
-| Largest Contentful Paint | 4.6 s                           | 1.3 s                 |
-| Total Blocking Time      | 250 ms                          | 20 ms                 |
-| Cumulative Layout Shift  | 0.003                           | 0.018                 |
-| Speed Index              | 3.7 s                           | 1.8 s                 |
+| First Contentful Paint   | 3.0 s                           | 0.8 s                 |
+| Largest Contentful Paint | 5.3 s                           | 1.5 s                 |
+| Total Blocking Time      | 90 ms                           | 0 ms                  |
+| Cumulative Layout Shift  | 0.012                           | 0.018                 |
+| Speed Index              | 3.4 s                           | 1.3 s                 |
 
 Mobile performance is the one I want to improve. The biggest paint is the hero painting, and
 Lighthouse's slow-phone profile punishes every image on the way to it. The big pictures further down
-the page (project cards, tool scenes, the sunrise) are lazy images, and the headline font is
+the page (project cards, the sunrise) are lazy images, and the headline font is
 preloaded. In these runs Lighthouse still counted about 2.3 MB of images on mobile (43 requests,
-2.7 MB in all), so some lazy images are being fetched during the test. That is the next thing to
+2.6 MB in all), so some lazy images are being fetched during the test. That is the next thing to
 look at.
 
 The first load doesn't include Three.js or GSAP. They download after the first scroll or key press,
@@ -183,13 +183,13 @@ and Three.js only on screens wider than 700px with motion allowed and real WebGL
 | File                              | Size         | Gzip   | When                                                 |
 | --------------------------------- | ------------ | ------ | ---------------------------------------------------- |
 | `index.html` (stylesheet inlined) | 74 kB        | 16 kB  | first load                                           |
-| Main script (React and the page)  | 344 kB       | 94 kB  | first load                                           |
+| Main script (React and the page)  | 292 kB       | 88 kB  | first load                                           |
 | GSAP + ScrollTrigger              | 113 kB       | 44 kB  | after the first scroll or key press                  |
 | Three.js fireflies                | 529 kB       | 130 kB | near the story section, wide screens with real WebGL |
 | Fonts (seven woff2 files)         | 213 kB total |        | first load                                           |
-| Images (44 webp files)            | 2.8 MB total |        | hero and first screens at once, the rest lazily      |
+| Images (37 webp files)            | 2.6 MB total |        | hero and first screens at once, the rest lazily      |
 
-The whole `dist/` folder is 4.4 MB.
+The whole `dist/` folder is 4.0 MB.
 
 ### Accessibility
 
