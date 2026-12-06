@@ -173,23 +173,22 @@ phone width, with and without reduced motion.
 
 |                          | Mobile (slow 4G, 4x slower CPU) | Desktop               |
 | ------------------------ | ------------------------------- | --------------------- |
-| Performance              | 70 (runs: 70, 70, 76)           | 94 (runs: 94, 93, 94) |
+| Performance              | 73 (runs: 65, 73, 74)           | 92 (runs: 75, 95, 92) |
 | Accessibility            | 100                             | 100                   |
 | Best practices           | 100                             | 100                   |
 | SEO                      | 100                             | 100                   |
-| First Contentful Paint   | 3.0 s                           | 0.8 s                 |
-| Largest Contentful Paint | 5.4 s                           | 1.4 s                 |
-| Total Blocking Time      | 120 ms                          | 20 ms                 |
-| Cumulative Layout Shift  | 0.012                           | 0.018                 |
-| Speed Index              | 5.1 s                           | 1.5 s                 |
+| First Contentful Paint   | 2.8 s                           | 0.8 s                 |
+| Largest Contentful Paint | 5.6 s                           | 1.3 s                 |
+| Total Blocking Time      | 190 ms                          | 0 ms                  |
+| Cumulative Layout Shift  | 0.003                           | 0.018                 |
+| Speed Index              | 3.9 s                           | 2.0 s                 |
 
 Mobile performance is the one I want to improve. The biggest paint is the hero painting, and
-Lighthouse's slow-phone profile punishes everything on the way to it. These runs counted about
-2.3 MB of images on mobile: the lazy pictures further down were being fetched during the test. Since
-then the page is prerendered into `index.html`, everything below the hero (project pictures and
-their animated lights, the night sky, the tool scenes, the sunrise) waits for the first scroll, and
-phones get smaller project screenshots. Those numbers go in this table once they are measured on
-the live site.
+Lighthouse's slow-phone profile punishes everything on the way to it. The page is prerendered into
+`index.html`, and everything below the hero (project pictures and their animated lights, the night sky,
+the tool scenes, the sunrise) waits for the first scroll, so a first load is now about 0.8 MB on a phone
+(0.5 MB of it pictures), down from about 2.3 MB. The first run of each set was slower than the other two,
+which is normal for runs over a real network from one machine.
 
 The first load doesn't include Three.js or GSAP. They download after the first scroll or key press,
 and Three.js only on screens wider than 700px with motion allowed and real WebGL.
