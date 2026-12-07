@@ -23,6 +23,13 @@
   Cache-Control: public, max-age=0, must-revalidate
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+# the three service pages (built by scripts/prerender.mjs)
+/charities
+  Cache-Control: public, max-age=0, must-revalidate
+/small-business-websites
+  Cache-Control: public, max-age=0, must-revalidate
+/online-shops
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Files that keep the same name when they change
 /og.jpg

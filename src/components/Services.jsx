@@ -1,9 +1,17 @@
-import { CHAPTERS, COPY } from '../data/site';
+import { CHAPTERS, COPY, SERVICE_LINKS } from '../data/site';
 import BookCall from './ui/BookCall';
 import CalendarIcon from './ui/CalendarIcon';
 import ChapterIntro from './ui/ChapterIntro';
 import Scenery from './ui/Scenery';
 import { BOOK_BUTTON, GHOST_BUTTON, GLASS_PANEL, STEP_CARD } from './ui/classes';
+
+// each package links to the service page that explains it in more detail (data/servicePages.js)
+const page = (key) => SERVICE_LINKS.find((l) => l.key === key);
+const MORE = {
+  'Starter website': { href: page('small-business').href, label: 'More on small business sites' },
+  'Business website': { href: page('small-business').href, label: 'More on small business sites' },
+  'Online shop': { href: page('online-shops').href, label: 'More on online shops' },
+};
 
 // packages with "from" prices, how a project runs, and the questions people ask. words in data/site.js
 export default function Services() {
@@ -59,6 +67,14 @@ export default function Services() {
                 <p className="mt-auto pt-4 font-mono text-[12px] tracking-[0.06em] text-sky uppercase">
                   {p.like}
                 </p>
+              )}
+              {MORE[p.name] && (
+                <a
+                  className={`${p.like ? 'mt-3' : 'mt-auto pt-4'} -my-2 self-start py-2 text-[15px] font-bold text-honey underline underline-offset-4`}
+                  href={MORE[p.name].href}
+                >
+                  {MORE[p.name].label} →
+                </a>
               )}
             </li>
           ))}

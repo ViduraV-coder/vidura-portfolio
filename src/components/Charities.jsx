@@ -47,6 +47,9 @@ export default function Charities() {
           <a className={GHOST_BUTTON} href={CHARITY_MAIL}>
             {email}
           </a>
+          <a className={GHOST_BUTTON} href="/charities">
+            More on charity websites
+          </a>
         </div>
       </div>
     </section>

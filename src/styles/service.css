@@ -1,0 +1,1069 @@
+/* the three service pages (components/service). their own small stylesheet: fonts, tailwind's utilities
+   and the page itself. no reset, same as the home page, the few resets it needs are below.
+   only the browser window in the work cards uses tailwind, so only its classes are built (source(none)
+   and the one @source), which keeps this file small enough to put in each page */
+@import './fonts.css';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './theme.css';
+@source '../components/BrowserFrame.jsx';
+
+/* one palette per page, the painting decides it. charities: dusk, plum and lantern amber. small
+   business: blue hour, deep blue and lamp gold. online shops: a rainy night market, teal, jade and coral */
+.sv--char {
+  --bg: #1e1030;
+  --ink: #fbebdd;
+  --muted: #e0cada;
+  --soft: #f3dccf;
+  --label: #ffb38a;
+  --accent: #ff9e86;
+  --price: #ff9e86;
+  --card: rgba(255, 214, 190, 0.07);
+  --line: rgba(255, 200, 170, 0.2);
+  --tick: #ffc56b;
+  --btn: #ffb547;
+  --btn-ink: #2a1232;
+  --ghost-bg: rgba(30, 16, 48, 0.55);
+  --ghost-line: rgba(251, 235, 221, 0.45);
+  --nav: rgba(30, 16, 48, 0.55);
+  --nav-line: rgba(255, 220, 200, 0.22);
+  --menu: rgba(30, 16, 48, 0.96);
+  --foot: #140a20;
+  --panel: rgba(42, 18, 50, 0.8);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --on: #ffc56b;
+  --scrim: rgba(30, 16, 48, 0.55);
+}
+.sv--biz {
+  --bg: #0c1530;
+  --ink: #f3ead8;
+  --muted: #b9c0de;
+  --soft: #d8dcf0;
+  --label: #9fd7ff;
+  --accent: #ffd27a;
+  --price: #ffd27a;
+  --card: rgba(160, 190, 255, 0.07);
+  --line: rgba(160, 190, 255, 0.2);
+  --tick: #ffd27a;
+  --btn: #ffd27a;
+  --btn-ink: #141228;
+  --ghost-bg: rgba(12, 21, 48, 0.6);
+  --ghost-line: rgba(243, 234, 216, 0.42);
+  --nav: rgba(12, 21, 48, 0.58);
+  --nav-line: rgba(160, 190, 255, 0.22);
+  --menu: rgba(12, 21, 48, 0.96);
+  --foot: #070c1e;
+  --panel: rgba(16, 26, 60, 0.84);
+  --shadow: rgba(0, 0, 0, 0.65);
+  --on: #ffd27a;
+  --scrim: rgba(8, 15, 42, 0.6);
+}
+.sv--shop {
+  --bg: #06171c;
+  --ink: #e6f4f1;
+  --muted: #a9c9c6;
+  --soft: #cfe6e2;
+  --label: #6fe3c8;
+  --accent: #ff8a65;
+  --price: #ff8a65;
+  --card: rgba(111, 227, 200, 0.06);
+  --line: rgba(111, 227, 200, 0.2);
+  --tick: #6fe3c8;
+  --btn: #ff8a65;
+  --btn-ink: #1a0e0a;
+  --ghost-bg: rgba(6, 23, 28, 0.6);
+  --ghost-line: rgba(230, 244, 241, 0.4);
+  --nav: rgba(6, 23, 28, 0.6);
+  --nav-line: rgba(111, 227, 200, 0.22);
+  --menu: rgba(6, 23, 28, 0.96);
+  --foot: #030d10;
+  --panel: rgba(8, 30, 36, 0.86);
+  --shadow: rgba(0, 0, 0, 0.7);
+  --on: #6fe3c8;
+  --scrim: rgba(3, 14, 20, 0.7);
+}
+
+/* resets, the same few the home page uses (base.css) */
+html {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  background: #070b1f;
+  -webkit-tap-highlight-color: transparent;
+}
+.sv h1,
+.sv h2,
+.sv h3,
+.sv p {
+  margin: 0;
+}
+.sv a {
+  color: inherit;
+  text-decoration: none;
+}
+.sv img {
+  max-width: 100%;
+}
+.sv ul,
+.sv ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sv {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Zen Maru Gothic', system-ui, sans-serif;
+}
+.sv *,
+.sv *::before,
+.sv *::after {
+  box-sizing: border-box;
+}
+.sv :focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sv-wrap {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6.7vw, 96px);
+}
+
+/* big screens: scale the whole page in the same steps as the home page (responsive.css), so 2K, 4K and
+   5K keep the same layout. the paintings come in widths up to 3840 for this */
+@media (min-width: 1600px) {
+  .sv {
+    zoom: 1.1;
+  }
+}
+@media (min-width: 1920px) {
+  .sv {
+    zoom: 1.35;
+  }
+}
+@media (min-width: 2400px) {
+  .sv {
+    zoom: 1.7;
+  }
+}
+@media (min-width: 2880px) {
+  .sv {
+    zoom: 2;
+  }
+}
+@media (min-width: 3360px) {
+  .sv {
+    zoom: 2.4;
+  }
+}
+@media (min-width: 3840px) {
+  .sv {
+    zoom: 2.66;
+  }
+}
+@media (min-width: 5000px) {
+  .sv {
+    zoom: 3.6;
+  }
+}
+
+/* ---------- hero ---------- */
+.sv-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 400px;
+  background: var(--bg);
+}
+.sv-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+/* the painting is 16:10 and covers the hero from the bottom up, like background-size: cover, but as a
+   box so the lights on top can be placed in the painting's own units */
+.sv-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, 160cqh);
+  aspect-ratio: 16 / 10;
+  transform: translateX(-50%);
+}
+.sv-paint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+}
+/* phones get the middle half of the painting (x 360 to 1080 of 1440) */
+@media (max-width: 700px) {
+  .sv-paint {
+    left: 25%;
+    width: 50%;
+  }
+}
+.sv-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 22% 32%, var(--scrim), transparent 70%);
+}
+.sv-leaves {
+  position: absolute;
+  width: 280px;
+  opacity: 0.92;
+  animation: svLeaves 9s ease-in-out infinite alternate;
+}
+.sv-leaves--l {
+  left: -70px;
+  top: 14%;
+  transform-origin: 0 50%;
+}
+.sv-leaves--r {
+  right: -70px;
+  top: 30%;
+  transform-origin: 100% 50%;
+  animation-delay: -4s;
+}
+.sv-lantern {
+  position: absolute;
+  height: auto;
+  animation: svRise 18s ease-in-out infinite alternate;
+}
+.sv-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe6a0;
+  box-shadow: 0 0 8px 2px rgba(255, 220, 140, 0.6);
+  animation: svBlink 4s ease-in-out infinite;
+}
+.sv-ripple {
+  position: absolute;
+  width: 36px;
+  height: 8px;
+  margin: -4px 0 0 -18px;
+  border: 1.2px solid rgba(111, 227, 200, 0.9);
+  border-radius: 50%;
+  animation: svRipple 2.6s ease-out infinite;
+}
+.sv-steam {
+  position: absolute;
+  width: 14px;
+  height: 120px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(230, 244, 241, 0.3), transparent);
+  filter: blur(4px);
+  animation: svSteam 5s ease-in-out infinite;
+}
+.sv-rain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    104deg,
+    transparent 0 22px,
+    rgba(180, 240, 230, 0.16) 22px 23px,
+    transparent 23px 47px
+  );
+  background-size: 240px 240px;
+  animation: svRain 0.7s linear infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+}
+.sv-rain--far {
+  background-size: 180px 180px;
+  opacity: 0.6;
+  animation-duration: 0.5s;
+}
+
+/* nav */
+.sv-nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 22px;
+  padding: 9px 9px 9px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--nav-line);
+  background: var(--nav);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px -18px var(--shadow);
+}
+.sv-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -11px 0;
+  padding: 11px 0;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sv-links {
+  display: flex;
+  margin-left: auto;
+  /* the links' own padding (bigger tap area) would push them 6px off the design */
+  margin-right: -6px;
+  align-items: center;
+  gap: 22px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sv-links a {
+  margin: -12px -6px;
+  padding: 12px 6px;
+}
+.sv-links a[aria-current='page'],
+.sv-menuPanel a[aria-current='page'] {
+  color: var(--on);
+}
+.sv-talk {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-ink) !important;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sv-menu {
+  display: none;
+  position: relative;
+}
+.sv-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--btn);
+  cursor: pointer;
+  list-style: none;
+}
+.sv-menu summary::-webkit-details-marker {
+  display: none;
+}
+.sv-menu summary span,
+.sv-menu summary span::before,
+.sv-menu summary span::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--btn-ink);
+  transition:
+    transform 0.25s ease,
+    background-color 0.2s;
+}
+.sv-menu summary span {
+  position: relative;
+}
+.sv-menu summary span::before,
+.sv-menu summary span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.sv-menu summary span::before {
+  top: -6px;
+}
+.sv-menu summary span::after {
+  top: 6px;
+}
+.sv-menu[open] summary span {
+  background: transparent;
+}
+.sv-menu[open] summary span::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.sv-menu[open] summary span::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+.sv-menuPanel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid var(--nav-line);
+  background: var(--menu);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
+}
+.sv-menuPanel a {
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.sv-menuPanel a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.sv-menuPanel .sv-menuTalk {
+  margin-top: 6px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  text-align: center;
+}
+
+.sv-heroText {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  margin-top: 96px;
+}
+.sv-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.sv h1,
+.sv h2,
+.sv h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  color: var(--ink);
+}
+.sv h1 {
+  margin-top: 16px;
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sv h1 em,
+.sv h2 em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.sv-line {
+  margin-top: 20px !important;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.45;
+  color: var(--soft);
+}
+.sv-intro {
+  max-width: 600px;
+  margin-top: 16px !important;
+  font-size: 18px;
+  line-height: 1.65;
+  text-shadow: 0 1px 10px rgba(5, 8, 24, 0.75);
+}
+.sv-badge {
+  display: inline-flex;
+  margin-top: 22px !important;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px dashed var(--accent);
+  background: var(--card);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sv-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-ink) !important;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 16px 36px -14px var(--shadow);
+}
+.sv-btn svg rect,
+.sv-btn svg path {
+  stroke: currentColor;
+}
+.sv-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--ghost-line);
+  background: var(--ghost-bg);
+  backdrop-filter: blur(10px);
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv-setting {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 6.7vw, 96px);
+  bottom: 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* ---------- sections ---------- */
+.sv-sec {
+  position: relative;
+  padding-top: 90px;
+}
+.sv h2 {
+  margin-top: 14px;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.sv-grid3,
+.sv-grid2,
+.sv-steps {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px !important;
+}
+.sv-grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sv-grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sv-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.sv-card {
+  padding: 24px 24px 26px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.sv-card h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.sv-card p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sv-tick {
+  margin-right: 6px;
+  color: var(--tick);
+}
+.sv-pkg {
+  display: flex;
+  flex-direction: column;
+}
+.sv-card .sv-price {
+  margin-top: 10px;
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--price);
+}
+.sv-from,
+.sv-per {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sv-from {
+  margin-right: 8px;
+}
+.sv-per {
+  margin-left: 8px;
+}
+.sv-card .sv-was {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--label);
+}
+.sv-pkg ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.sv-card .sv-like {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.sv-note {
+  margin-top: 18px !important;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sv-num {
+  margin: 0 !important;
+  line-height: normal !important;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px !important;
+  letter-spacing: 0.12em;
+  color: var(--label) !important;
+}
+.sv-steps h3 {
+  margin-top: 8px;
+}
+
+/* work cards: painting, the browser window with the page scrolling in it, then the words */
+.sv-work {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0a0f2e;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.75);
+}
+.sv-workArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-frame {
+  position: relative;
+  z-index: 1;
+  width: min(82%, 480px);
+  margin: 40px auto 0;
+  transform: perspective(1200px) rotateX(5deg);
+}
+.sv-shot {
+  --shift: var(--shift-d, 0%);
+  --loop: var(--loop-d, 24s);
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: svShot var(--loop, 24s) ease-in-out infinite;
+}
+.sv-workText {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-top: -40px;
+  padding: 70px 30px 30px;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 24, 0) 0%,
+    rgba(5, 8, 24, 0.88) 30%,
+    rgba(5, 8, 24, 0.94) 100%
+  );
+  color: #f3e9d2;
+}
+.sv-domain {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #ffd080;
+}
+.sv-workText h3 {
+  margin-top: 6px;
+  font-size: 30px;
+  color: #f3e9d2;
+}
+.sv-workDesc {
+  margin-top: 8px !important;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(243, 233, 210, 0.9);
+}
+.sv-did {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 10px !important;
+  font-size: 14px;
+  color: rgba(243, 233, 210, 0.95);
+}
+.sv-did .sv-tick {
+  color: #ffd080;
+}
+.sv-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 14px !important;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.sv-result span {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffc25e;
+  color: #120f26;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sv-workLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 28px;
+}
+.sv-workLink:focus-visible {
+  outline-offset: -6px !important;
+  border-radius: 28px !important;
+}
+
+/* questions */
+.sv-faq {
+  margin-top: 24px;
+}
+.sv-faq details {
+  border-top: 1px solid var(--line);
+}
+.sv-faq summary {
+  position: relative;
+  padding: 18px 36px 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.sv-faq summary::-webkit-details-marker {
+  display: none;
+}
+.sv-faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 4px;
+  top: 14px;
+  font-size: 26px;
+  color: var(--accent);
+}
+.sv-faq details[open] summary::after {
+  content: '2';
+}
+.sv-faq details p {
+  max-width: 720px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* closing panel over the painted strip */
+.sv-cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 100px;
+  padding: 40px 0 170px;
+  text-align: center;
+}
+.sv-ground {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.sv-panel {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 40px 46px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -26px var(--shadow);
+}
+.sv-panel h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: normal;
+}
+.sv-panel > p:not(.sv-label, .sv-mail) {
+  max-width: 520px;
+  margin: 16px auto 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+.sv-panel .sv-btns {
+  justify-content: center;
+}
+.sv-mail {
+  margin-top: 18px !important;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.sv-mail a {
+  display: inline-block;
+  padding: 10px 6px;
+  margin: -10px -6px;
+}
+
+.sv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 22px clamp(20px, 6.7vw, 96px);
+  background: var(--foot);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #f3e9d2;
+}
+.sv-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+/* 28px tall tap areas that don't overlap when the links wrap onto two rows on phones */
+.sv-foot a {
+  display: inline-block;
+  padding: 7px 0;
+  margin: -7px 0;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+/* ---------- motion ---------- */
+@keyframes svRise {
+  0% {
+    transform: translateY(14px);
+  }
+  100% {
+    transform: translateY(-22px);
+  }
+}
+@keyframes svBlink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes svRipple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes svSteam {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+@keyframes svRain {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -40px 240px;
+  }
+}
+@keyframes svLeaves {
+  0% {
+    rotate: -1.5deg;
+  }
+  100% {
+    rotate: 1.5deg;
+  }
+}
+/* the page scrolling down and back up inside its browser window */
+@keyframes svShot {
+  0%,
+  3% {
+    transform: translateY(0);
+  }
+  48%,
+  52% {
+    transform: translateY(var(--shift, 0%));
+  }
+  97%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv *,
+  .sv *::before,
+  .sv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 1000px) {
+  .sv-grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sv-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sv-links,
+  .sv-talk {
+    display: none;
+  }
+  .sv-menu {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .sv-hero {
+    padding: 16px 0 400px;
+  }
+  .sv-nav {
+    padding: 7px 7px 7px 16px;
+  }
+  .sv-brand {
+    font-size: 17px;
+  }
+  .sv-heroText {
+    margin-top: 56px;
+  }
+  .sv-intro {
+    font-size: 17px;
+  }
+  .sv-btn {
+    padding: 15px 22px;
+    font-size: 16px;
+  }
+  .sv-setting {
+    left: 20px;
+    right: auto;
+    bottom: 18px;
+  }
+  .sv-leaves {
+    width: 170px;
+  }
+  .sv-leaves--l {
+    left: -60px;
+  }
+  .sv-leaves--r {
+    right: -60px;
+  }
+  .sv-sec {
+    padding-top: 64px;
+  }
+  .sv-grid3,
+  .sv-grid2,
+  .sv-steps {
+    grid-template-columns: 1fr;
+  }
+  .sv-frame {
+    margin-top: 30px;
+    width: 86%;
+  }
+  /* phones see the phone screenshot (BrowserFrame), so its own scroll */
+  .sv-shot {
+    --shift: var(--shift-p, 0%);
+    --loop: var(--loop-p, 24s);
+  }
+  .sv-workText {
+    padding: 60px 22px 24px;
+  }
+  .sv-workText h3 {
+    font-size: 26px;
+  }
+  .sv-faq summary {
+    font-size: 18px;
+  }
+  .sv-cta {
+    margin-top: 70px;
+    padding-bottom: 150px;
+  }
+  .sv-panel {
+    padding: 34px 22px 36px;
+  }
+  .sv-ground {
+    height: 220px;
+  }
+  .sv-foot {
+    justify-content: center;
+    text-align: center;
+  }
+  .sv-foot a {
+    margin: 0;
+  }
+}
+@media (max-width: 380px) {
+  .sv-brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .sv-ghost {
+    padding: 14px 20px;
+  }
+}

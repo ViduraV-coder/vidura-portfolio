@@ -117,6 +117,46 @@ if (script) {
   check(!js.includes('localhost:'), 'no localhost addresses in the script');
 }
 
+// the service pages: plain html built by scripts/prerender.mjs, no script
+
+const SERVICES = [
+  ['/charities', 'good causes'],
+  ['/small-business-websites', 'brings in work'],
+  ['/online-shops', 'online'],
+];
+for (const [path, words] of SERVICES) {
+  section(`Page  ${base}${path}`);
+  const res = await get(path);
+  const text = await res.text();
+  check(res.status === 200, `${path} answers 200`, `got ${res.status}`);
+  check(/<title>[^<]*Vidura Vishwanath/.test(text), 'title has the name in it');
+  check(/<meta\s+name="description"\s+content="[^"]{60,}/.test(text), 'meta description is there');
+  check(
+    text.includes(`rel="canonical" href="https://viduvish.dev${path}"`),
+    'canonical points at its own address',
+  );
+  check(text.includes('<h1>') && text.includes(words), 'page is prerendered into the html');
+  check(text.includes('"@type":"Service"'), 'has the structured data');
+  check(!/<script(?![^>]*application\/ld\+json)/.test(text), 'runs no script');
+  const links = [...text.matchAll(/(?:src|href)="(\/assets\/[^"]+|\.\/assets\/[^"]+)"/g)].map(
+    (m) => m[1],
+  );
+  const sets = [...text.matchAll(/(?:srcset|imagesrcset)="([^"]+)"/g)].flatMap((m) =>
+    m[1].split(',').map((part) => part.trim().split(/\s+/)[0]),
+  );
+  const files = [...new Set([...links, ...sets])];
+  const broken = [];
+  for (const file of files) {
+    const r = await get(file);
+    if (r.status !== 200) broken.push(`${file} ${r.status}`);
+  }
+  check(
+    files.length > 0 && broken.length === 0,
+    `all ${files.length} linked files load`,
+    broken.join(', '),
+  );
+}
+
 // other files
 
 section('Files');
@@ -150,6 +190,10 @@ const sitemapText = await sitemap.text();
 check(
   sitemap.status === 200 && sitemapText.includes('<loc>https://viduvish.dev/</loc>'),
   'sitemap.xml lists the home page',
+);
+check(
+  SERVICES.every(([path]) => sitemapText.includes(`<loc>https://viduvish.dev${path}</loc>`)),
+  'sitemap.xml lists the service pages',
 );
 
 const lost = await get('/this-page-does-not-exist');

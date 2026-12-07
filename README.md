@@ -33,6 +33,11 @@ Live at <https://viduvish.dev>
 - Contact: book a call, a short enquiry form (it opens your own email app with the answers filled
   in, nothing is sent to a server), copy my email, GitHub and LinkedIn
 
+Three service pages go into more detail, each with its own painted scene: `/charities` (a dusk
+village with lanterns rising), `/small-business-websites` (a high street at blue hour) and
+`/online-shops` (a night market in the rain). They are plain HTML and CSS with no script, built from
+the same data as the home page, so a price changed in `src/data/site.js` changes there too.
+
 There's also a privacy notice (`/privacy`), terms of business (`/terms`), a custom 404 page,
 `robots.txt`, `sitemap.xml`, a link preview image and structured data (JSON-LD: me as a person, and
 the business with its prices). The build prerenders the whole page into `index.html`, so it shows
@@ -82,6 +87,8 @@ and the build prints a warning.
 
 ```
 index.html           title, description, link preview tags, JSON-LD
+service.html         template for the three service pages (filled in by scripts/prerender.mjs)
+art/services/        the painted service-page scenes as svg, the source for their webp pictures
 public/              copied as they are to the site root
   404.html             the not-found page
   privacy.html         the privacy notice (/privacy)
@@ -90,7 +97,9 @@ public/              copied as they are to the site root
   sitemap.xml          the sitemap
   _headers             caching and security headers (read by Cloudflare)
   favicon.svg, og.jpg
-scripts/prerender.mjs  puts the server-rendered page into dist/index.html after the build
+scripts/prerender.mjs  puts the server-rendered page into dist/index.html after the build, and
+                       writes the service pages (dist/charities.html and the other two)
+scripts/render-scenes.mjs  turns art/services/*.svg into the webp pictures (see Changing things)
 scripts/smoke.mjs    post-deploy health check (files, headers, certificate)
 src/
   data/                all the words and numbers, start here (site, work, results, journey, toolkit ...)
@@ -123,6 +132,11 @@ src/
   own styles. Change the "Last updated" date at the bottom when the words change.
 - Link preview image: `public/og.jpg` is a 1200 x 630 screenshot of the hero. Retake it after a
   change to the hero or the name.
+- Service pages: words, prices and which projects they show in `src/data/servicePages.js`, styles in
+  `src/styles/service.css`, the page in `src/components/service/`. Each page has a 20% charity price
+  worked out from `CHARITY_OFF` in `site.js`. To change a painting, edit its svg in `art/services/`,
+  then make the pictures again (needs Chrome and `puppeteer-core`):
+  `PUPPETEER=path/to/puppeteer-core CHROME=path/to/chrome node scripts/render-scenes.mjs`
 - Accent colour: one variable at the top of `src/styles/base.css`
 - Domain: the addresses in `index.html`, `public/robots.txt` and `public/sitemap.xml` point at
   `https://viduvish.dev`. If the domain changes, search for it and replace every match.
@@ -145,7 +159,9 @@ After a deploy, check it:
 npm run smoke -- https://viduvish.dev
 ```
 
-That checks the home page (and that it was prerendered) and every file it links to, that the old
+That checks the home page and the three service pages (that they were prerendered, their titles,
+canonical addresses and structured data, that the service pages run no script) and every file they
+link to, that the old
 CV address is gone, the privacy and terms pages, `robots.txt`,
 `sitemap.xml`, the 404
 page, the security headers, caching and (on https) the certificate, the http to https redirect and

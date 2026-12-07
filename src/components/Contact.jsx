@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import useCopyToClipboard from '../hooks/useCopyToClipboard';
-import { CHAPTERS, COPY, FOOTER, SITE } from '../data/site';
+import { CHAPTERS, COPY, FOOTER, SERVICE_LINKS, SITE } from '../data/site';
 import ContactBackdrop from './art/ContactBackdrop';
 import ChapterIntro from './ui/ChapterIntro';
 import BookCall from './ui/BookCall';
@@ -106,10 +106,12 @@ export default function Contact() {
           <span>
             © {SITE.year} {SITE.name}
           </span>
-          <span className="flex gap-4">
-            {[FOOTER.privacy, FOOTER.terms].map((link) => (
+          {/* the service pages are linked here on wider screens only: on phones another row would cover
+              the sleeping cat, and the services cards and the charities chapter link to them anyway */}
+          <span className="flex flex-wrap gap-x-4 gap-y-2 max-ph:justify-center">
+            {[...SERVICE_LINKS, FOOTER.privacy, FOOTER.terms].map((link) => (
               <a
-                className="m-[-10px_-6px] p-[10px_6px] text-cream underline underline-offset-2"
+                className={`m-[-10px_-6px] p-[10px_6px] text-cream underline underline-offset-2 ${link.key ? 'max-ph:hidden' : ''}`}
                 href={link.href}
                 key={link.href}
               >

@@ -49,6 +49,10 @@ What the site needs to do:
 Rough timeline:
 `;
 
+// the charity discount in percent, used for the prices on /charities (data/servicePages.js). the words
+// in COPY.charities, COPY.services and the form say it too, change them with it
+export const CHARITY_OFF = 20;
+
 // the "email about your group" button in the charities section, pre-filled so the first email already says who it is
 export const CHARITY_MAIL = `mailto:${SITE.email}?subject=${encodeURIComponent(CHARITY_SUBJECT)}&body=${encodeURIComponent(CHARITY_BODY)}`;
 
@@ -269,6 +273,14 @@ export const COPY = {
     copyFailed: 'Press Ctrl or Cmd + C',
   },
 };
+
+// the three service pages (data/servicePages.js), linked from their own nav and footer and from the home
+// page's services cards, charities chapter and footer
+export const SERVICE_LINKS = [
+  { key: 'charities', href: '/charities', label: 'Charities' },
+  { key: 'small-business', href: '/small-business-websites', label: 'Small businesses' },
+  { key: 'online-shops', href: '/online-shops', label: 'Online shops' },
+];
 
 export const FOOTER = {
   privacy: { href: '/privacy', label: 'Privacy' },

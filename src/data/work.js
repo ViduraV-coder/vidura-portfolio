@@ -69,7 +69,7 @@ const LIST = [
       'WhatsApp and online booking enquiries',
       'Leads wired into GoHighLevel',
     ],
-    result: null,
+    result: 'More leads',
     tags: ['Webflow', 'GoHighLevel', 'JavaScript'],
     backdrop: IMG.workAnthony,
     backdropPosition: '62% 50%',

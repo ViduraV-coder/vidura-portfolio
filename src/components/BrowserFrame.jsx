@@ -33,9 +33,10 @@ function Wireframe({ colors: [c1, c2] }) {
 const WINDOW = 0.625;
 
 // screenshots are whole pages, much taller than the window, and animations.css scrolls them on hover.
-// distance and speed depend on the picture so this runs once it has loaded. null = nothing to scroll
-function scrollFor(img) {
-  const ratio = img.naturalHeight / img.naturalWidth;
+// distance and speed depend on the picture's size: the home page works it out once the picture has
+// loaded, the service pages at build time (scripts/prerender.mjs). null = nothing to scroll
+export function scrollFor({ width, height }) {
+  const ratio = height / width;
   if (ratio < WINDOW * 1.05) return null;
   const hidden = 1 - WINDOW / ratio;
   const travel = (ratio - WINDOW) * 500; // px, for a window ~500px wide
@@ -112,7 +113,9 @@ function WindowButtons() {
   );
 }
 
-// fake chrome window (windows): the screenshot if there is one, otherwise the wireframe
+// fake chrome window (windows): the screenshot if there is one, otherwise the wireframe.
+// place, shotStyle and shotClassName are for the service pages, which have no script: they put the
+// window in their own spot and keep the screenshot scrolling all the time (service.css)
 export default function BrowserFrame({
   kind,
   domain,
@@ -121,12 +124,16 @@ export default function BrowserFrame({
   screenshot,
   screenshotPhone,
   soon = true,
+  place,
+  shotStyle,
+  shotClassName,
 }) {
   const [scroll, setScroll] = useState(null);
+  const spot = place ?? `absolute max-ph:mt-14! max-ph:w-[88%]! ${SPOT[kind]} ${STACK_ON[kind]}`;
 
   return (
     <div
-      className={`wframe absolute overflow-hidden rounded-[10px] border border-[rgba(255,255,255,0.9)] bg-white [font-family:'Segoe_UI',Roboto,system-ui,sans-serif] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8),0_0_50px_-10px_rgba(255,255,255,0.18)] max-ph:mt-14! max-ph:w-[88%]! ${SPOT[kind]} ${STACK_ON[kind]}`}
+      className={`wframe overflow-hidden rounded-[10px] border border-[rgba(255,255,255,0.9)] bg-white [font-family:'Segoe_UI',Roboto,system-ui,sans-serif] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8),0_0_50px_-10px_rgba(255,255,255,0.18)] ${spot}`}
       aria-hidden="true"
     >
       {/* tab strip */}
@@ -190,12 +197,25 @@ export default function BrowserFrame({
               {/* phones show the frame about 300px wide, so the 640px copy is plenty there */}
               {screenshotPhone && <source media="(max-width: 700px)" srcSet={screenshotPhone} />}
               <img
-                className="wframe__shot block h-auto w-full [transition:transform_0.9s_ease] group-[.is-previewing]/card:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite] group-[.is-previewing]/card:will-change-transform [@media(hover:none)]:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite]"
-                style={scroll}
+                className={
+                  shotClassName ??
+                  'wframe__shot block h-auto w-full [transition:transform_0.9s_ease] group-[.is-previewing]/card:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite] group-[.is-previewing]/card:will-change-transform [@media(hover:none)]:[animation:shotScroll_var(--loop,24s)_ease-in-out_infinite]'
+                }
+                style={shotStyle ?? scroll}
                 src={screenshot}
                 alt={`${title} home page`}
                 loading="lazy"
-                onLoad={(event) => setScroll(scrollFor(event.currentTarget))}
+                onLoad={
+                  shotStyle
+                    ? undefined
+                    : (event) =>
+                        setScroll(
+                          scrollFor({
+                            width: event.currentTarget.naturalWidth,
+                            height: event.currentTarget.naturalHeight,
+                          }),
+                        )
+                }
               />
             </picture>
           )}
