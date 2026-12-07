@@ -21,7 +21,19 @@ const STARTER = pkg('Starter website');
 const BUSINESS = pkg('Business website');
 const SHOP = pkg('Online shop');
 
-const NOTE = 'Every project still gets a fixed quote after the call. No VAT to add.';
+const NOTE = 'Every project still gets a fixed quote after the call.';
+
+// the last two questions on every page: working from abroad, and paying
+const WORLD = (we) => [
+  {
+    q: 'Do you work with clients outside the UK?',
+    a: "Yes. I'm based in London and work with clients anywhere, all remotely. We talk by video call, and the booking page shows times in your own time zone. Prices depend on your country, so after the call I'll give you a fixed quote in your currency.",
+  },
+  {
+    q: we ? 'How do we pay?' : 'How do I pay?',
+    a: "By invoice through PayPal, and paying by card is fine. It's 50% to start and 50% at launch. I'm not VAT registered, so there's no VAT to add.",
+  },
+];
 
 // the bits of each painting that move, in the painting's own 1440 x 900 units (art/services/*.svg)
 // lanterns: x, y, width, seconds per drift, delay. fireflies: x, y, size, delay. ripples: x, y, delay.
@@ -95,7 +107,7 @@ const charities = {
   label: 'Services - charities',
   heading: ['Websites for ', 'good causes'],
   line: COPY.charities.caption,
-  intro: `Your site has a job to do: tell people what you do, and make it easy to get in touch or sign up. I build sites for charities and community groups, from a single page to a full site, and every package is ${CHARITY_OFF}% off for registered charities and volunteer groups that aren't registered.`,
+  intro: `Your site has a job to do: tell people what you do, and make it easy to get in touch or sign up. I build sites for charities and community groups, from a single page to a full site, and every package is ${CHARITY_OFF}% off for registered charities, non-profits and volunteer groups that aren't registered.`,
   badge: `${CHARITY_OFF}% off every package`,
   setting: 'Dusk, lanterns rising over the village hall',
   whatTitle: 'What your site can do',
@@ -133,11 +145,12 @@ const charities = {
   faq: [
     {
       q: 'Do we need to be a registered charity?',
-      a: `No. Registered charities, and volunteer groups that aren't registered, get ${CHARITY_OFF}% off my usual prices.`,
+      a: `No. Registered charities and non-profits, in the UK or anywhere else, and volunteer groups that aren't registered, get ${CHARITY_OFF}% off my usual prices.`,
     },
     faq('How long does a site take?'),
     { ...faq('Can I change things myself?'), q: 'Can we change things ourselves?' },
     faq('Who owns the site?'),
+    ...WORLD(true),
   ],
   ctaTitle: ['Tell me about your ', 'group'],
   ctaText: `Who you are, what the site needs to do and when you'd like it. I'll send you a quote with the ${CHARITY_OFF}% taken off.`,
@@ -179,6 +192,7 @@ const smallBusiness = {
     faq('What do you need from me?'),
     faq('Can I change things myself?'),
     faq('What does hosting cost?'),
+    ...WORLD(false),
   ],
   ctaTitle: ['Tell me about your ', 'business'],
   ctaText: "Tell me what you need, and we'll work out a fixed price on a short call.",
@@ -236,6 +250,7 @@ const onlineShops = {
     faq('Can I change things myself?'),
     faq('What does hosting cost?'),
     faq('Who owns the site?'),
+    ...WORLD(false),
   ],
   ctaTitle: ['Tell me about your ', 'shop'],
   ctaText: "What you sell and how many products, and we'll work out a fixed price on a short call.",

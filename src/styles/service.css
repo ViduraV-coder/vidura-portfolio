@@ -490,6 +490,15 @@ body {
   text-transform: uppercase;
   color: var(--accent);
 }
+.sv-where {
+  margin-top: 20px !important;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-shadow: 0 1px 8px rgba(5, 8, 24, 0.8);
+}
 .sv-btns {
   display: flex;
   flex-wrap: wrap;
@@ -639,6 +648,20 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: var(--muted);
+}
+.sv-abroad {
+  margin-top: 16px !important;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.sv-abroad b {
+  font-weight: 500;
+  color: var(--label);
 }
 .sv-num {
   margin: 0 !important;

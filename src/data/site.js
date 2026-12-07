@@ -76,7 +76,7 @@ export const NAV_CTA = { href: '#contact', label: "Let's talk" };
 
 export const HERO = {
   badge: 'TAKING ON NEW PROJECTS',
-  lead: "Websites for small businesses and charities that bring in enquiries, sales and supporters. I'm a freelance full-stack developer in London, and I build every site myself.",
+  lead: "Websites for small businesses and charities that bring in enquiries, sales and supporters. I'm a freelance full-stack developer in London, working with clients anywhere, and I build every site myself.",
   primary: { href: '#work', label: 'See my work' },
   secondary: { label: 'Book a free 15-minute call' },
   cue: 'SCROLL',
@@ -178,6 +178,12 @@ export const COPY = {
     ],
     terms:
       "50% to start · 50% at launch · No VAT to add, I'm not VAT registered · The site is yours once it's paid for · Hosting and your domain stay in your name",
+    // prices are for the UK; outside it the price depends on the country, so it is quoted after the call
+    abroad: {
+      lead: 'Outside the UK?',
+      text: "Prices depend on your country. Book a free call and I'll give you a fixed quote in your currency.",
+    },
+    where: 'Based in London · Clients anywhere',
     charityLink: 'Charities get 20% off',
     faqTitle: 'Questions people ask',
     faq: [

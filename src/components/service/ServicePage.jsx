@@ -175,6 +175,7 @@ export default function ServicePage({ page: p, imageSize }) {
                 Tell me about your project
               </a>
             </div>
+            <p className="sv-where">{COPY.services.where}</p>
           </div>
         </div>
         <p className="sv-setting" aria-hidden="true">
@@ -225,6 +226,9 @@ export default function ServicePage({ page: p, imageSize }) {
               ))}
             </ul>
             <p className="sv-note">{p.priceNote}</p>
+            <p className="sv-abroad">
+              <b>{COPY.services.abroad.lead}</b> {COPY.services.abroad.text}
+            </p>
           </div>
         </section>
 

@@ -122,6 +122,12 @@ export default function Services() {
         >
           {c.terms}
         </p>
+        <p
+          data-reveal
+          className="mx-auto mt-3.5 max-w-[620px] text-center text-[15px] leading-[1.6] text-[#d6dcf2]"
+        >
+          <span className="font-medium text-honey">{c.abroad.lead}</span> {c.abroad.text}
+        </p>
 
         <div data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <BookCall className={BOOK_BUTTON}>
