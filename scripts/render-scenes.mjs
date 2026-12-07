@@ -8,8 +8,9 @@
 // heavy filters (brush strokes, paper texture), far too slow to draw live on a phone, so they are drawn
 // once here. the bits that move (lanterns, fireflies, ripples, steam, rain) are left out of the svgs and
 // drawn by the page on top (src/data/servicePages.js)
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -49,6 +50,11 @@ try {
     const svg = readFileSync(resolve(src, file), 'utf8');
     const height = Number(/viewBox="0 0 1440 (\d+)"/.exec(svg)[1]);
     const html = `<!doctype html><html><head><base href="${pathToFileURL(src).href}/"><style>${css}</style></head><body>${svg.replace('<svg ', '<svg width="1440" height="' + height + '" ')}</body></html>`;
+    // the page is opened as a file, not with setContent: a page made with setContent may not load local
+    // files, so the fonts and the pictures inside the svg (the lanterns in charities-ground) would break
+    // and chrome's broken-picture icon would end up in the webp
+    const pageFile = resolve(tmpdir(), `render-scene-${name}.html`);
+    writeFileSync(pageFile, html);
 
     for (const kind of ground ? ['ground'] : ['scene', 'phone']) {
       const { widths, clip } = SIZES[kind];
@@ -56,8 +62,24 @@ try {
         const scale = width / clip.width;
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height, deviceScaleFactor: scale });
-        await page.setContent(html, { waitUntil: 'load' });
+        await page.goto(pathToFileURL(pageFile).href, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
+        // stop if a font or a picture inside the svg did not load, rather than save a broken picture
+        const broken = await page.evaluate(async () => {
+          const bad = [...document.fonts].filter((f) => f.status === 'error').map((f) => f.family);
+          for (const el of document.querySelectorAll('image')) {
+            const url = new URL(el.getAttribute('href'), document.baseURI).href;
+            const ok = await new Promise((done) => {
+              const img = new globalThis.Image();
+              img.onload = () => done(true);
+              img.onerror = () => done(false);
+              img.src = url;
+            });
+            if (!ok) bad.push(url);
+          }
+          return bad;
+        });
+        if (broken.length) throw new Error(`${file}: could not load ${broken.join(', ')}`);
         // smil stars would be caught mid-twinkle, show them all at full strength
         await page.evaluate(() => document.querySelector('svg').pauseAnimations?.());
         const buffer = await page.screenshot({
@@ -72,6 +94,7 @@ try {
         made.push(`${outFile} ${Math.round(buffer.length / 1024)} KB`);
       }
     }
+    rmSync(pageFile, { force: true });
   }
 } finally {
   await browser.close();

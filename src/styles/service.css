@@ -787,7 +787,7 @@ body {
   color: var(--accent);
 }
 .sv-faq details[open] summary::after {
-  content: '2';
+  content: '\2212'; /* a minus sign */
 }
 .sv-faq details p {
   max-width: 720px;
