@@ -112,7 +112,9 @@ try {
   if (!template.includes(EMPTY) || !template.includes('<!--service-head-->')) {
     throw new Error('dist/service.html is missing its placeholders');
   }
-  if (/<script(?![^>]*application\/ld\+json)/.test(template)) {
+  // the service pages run no script of their own. the only one allowed is the cloudflare analytics
+  // beacon, which vite.config.js adds to every page when VITE_CF_ANALYTICS_TOKEN is set (as on cloudflare)
+  if (/<script(?![^>]*(application\/ld\+json|static\.cloudflareinsights\.com))/.test(template)) {
     throw new Error('dist/service.html has a script in it, the service pages should run none');
   }
   const imageSize = (url) => webpSize(builtFile(url));

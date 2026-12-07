@@ -137,7 +137,10 @@ for (const [path, words] of SERVICES) {
   );
   check(text.includes('<h1>') && text.includes(words), 'page is prerendered into the html');
   check(text.includes('"@type":"Service"'), 'has the structured data');
-  check(!/<script(?![^>]*application\/ld\+json)/.test(text), 'runs no script');
+  check(
+    !/<script(?![^>]*(application\/ld\+json|static\.cloudflareinsights\.com))/.test(text),
+    'runs no script of its own (the analytics beacon is allowed)',
+  );
   const links = [...text.matchAll(/(?:src|href)="(\/assets\/[^"]+|\.\/assets\/[^"]+)"/g)].map(
     (m) => m[1],
   );
