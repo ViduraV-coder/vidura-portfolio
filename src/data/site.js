@@ -17,6 +17,9 @@ function httpsLink(value) {
 
 const BOOKING_PAGE = 'https://calendly.com/viduvish97/15-min-meeting';
 
+// the london page (servicePages.js), linked from the footers and the home page's questions
+export const LONDON_PAGE = '/web-developer-london';
+
 export const SITE = {
   name: 'Vidura Vishwanath',
   email: 'hello@viduvish.dev',
@@ -210,6 +213,7 @@ export const COPY = {
       {
         q: 'Do you only work in London?',
         a: 'No. Everything works over video calls and email, so you can be anywhere.',
+        link: { href: LONDON_PAGE, label: 'In London? We can meet in person' },
       },
     ],
   },
@@ -280,12 +284,14 @@ export const COPY = {
   },
 };
 
-// the three service pages (data/servicePages.js), linked from their own nav and footer and from the home
-// page's services cards, charities chapter and footer
+// the service pages (data/servicePages.js), linked from their own nav and footer and from the home
+// page's services cards, charities chapter and footer. menu: false keeps a page out of the top menu (the
+// london page is linked from the footers and the home page's "Do you only work in London?" answer)
 export const SERVICE_LINKS = [
   { key: 'charities', href: '/charities', label: 'Charities' },
   { key: 'small-business', href: '/small-business-websites', label: 'Small businesses' },
   { key: 'online-shops', href: '/online-shops', label: 'Online shops' },
+  { key: 'london', href: LONDON_PAGE, label: 'London', menu: false },
 ];
 
 export const FOOTER = {

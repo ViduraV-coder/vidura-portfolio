@@ -7,6 +7,8 @@ const PAINTED = import.meta.glob('../../assets/img/services/painted/*.webp', {
   eager: true,
   import: 'default',
 });
+// the london page shares the high street's strip under its closing panel: same colours, no new art
+const GROUND_OF = { london: 'small-business' };
 const GROUNDS = import.meta.glob('../../assets/img/services/*-ground-*.webp', {
   eager: true,
   import: 'default',
@@ -39,7 +41,7 @@ export function scenePictures(key) {
     art: painted(key),
     parts: painted(`${key}-parts`),
     shine: painted(`${key}-shine`, true),
-    ground: srcset(`${key}-ground`),
+    ground: srcset(`${GROUND_OF[key] ?? key}-ground`),
   };
 }
 

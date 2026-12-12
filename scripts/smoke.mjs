@@ -123,6 +123,7 @@ const SERVICES = [
   ['/charities', 'good causes'],
   ['/small-business-websites', 'brings in work'],
   ['/online-shops', 'online'],
+  ['/web-developer-london', 'London'],
 ];
 for (const [path, words] of SERVICES) {
   section(`Page  ${base}${path}`);

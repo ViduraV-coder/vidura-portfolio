@@ -761,6 +761,12 @@ body {
 .sv-grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* a page with one project shows it as one wider card */
+@media (min-width: 1001px) {
+  .sv-one {
+    grid-template-columns: minmax(0, 760px);
+  }
+}
 .sv-steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;

@@ -6,7 +6,7 @@ import CalendarIcon from '../ui/CalendarIcon';
 import CatLogo from '../ui/CatLogo';
 import { SceneGround, SceneHero } from './ServiceScene';
 
-// one service page (/charities, /small-business-websites, /online-shops). built into plain html at build
+// one service page (/charities, /small-business-websites, /online-shops, /web-developer-london). built into plain html at build
 // time (scripts/prerender.mjs) and it runs no script: the menu is a <details>, the questions are
 // <details>, and everything that moves is css. words in data/servicePages.js, styles in service.css
 
@@ -18,7 +18,7 @@ function Nav({ current }) {
   const links = [
     { href: homeLink('#work'), label: 'Work' },
     { href: homeLink('#services'), label: 'Services' },
-    ...SERVICE_LINKS,
+    ...SERVICE_LINKS.filter((link) => link.menu !== false),
   ];
   return (
     <nav className="sv-nav" aria-label="Main">
@@ -206,7 +206,7 @@ export default function ServicePage({ page: p, imageSize }) {
           <div className="sv-wrap">
             <p className="sv-label">Prices</p>
             <h2 id="sv-prices">{p.pricesTitle}</h2>
-            <ul className="sv-grid2">
+            <ul className={p.packages.length > 2 ? 'sv-grid3' : 'sv-grid2'}>
               {p.packages.map((k) => (
                 <li className="sv-card sv-pkg" key={k.name}>
                   <h3>{k.name}</h3>
@@ -237,7 +237,7 @@ export default function ServicePage({ page: p, imageSize }) {
             <div className="sv-wrap">
               <p className="sv-label">Selected work</p>
               <h2 id="sv-work">{p.workTitle}</h2>
-              <ul className="sv-grid2">
+              <ul className={p.work.length === 1 ? 'sv-grid2 sv-one' : 'sv-grid2'}>
                 {p.work.map((w) => (
                   <WorkCard key={w.slug} p={w} imageSize={imageSize} />
                 ))}

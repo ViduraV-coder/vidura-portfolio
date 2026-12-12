@@ -160,6 +160,14 @@ export default function Services() {
             </summary>
             <p className="m-0 mb-5 max-w-[720px] text-[16px] leading-[1.65] text-[#d6dcf2]">
               {item.a}
+              {item.link && (
+                <>
+                  {' '}
+                  <a className="text-amber underline underline-offset-4" href={item.link.href}>
+                    {item.link.label}
+                  </a>
+                </>
+              )}
             </p>
           </details>
         ))}

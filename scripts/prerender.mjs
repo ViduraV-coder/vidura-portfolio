@@ -60,7 +60,7 @@ function serviceHead(page, pictures) {
         serviceType: 'Web design and development',
         provider: { '@id': 'https://viduvish.dev/#service' },
         // the uk first, then anywhere: prices outside the uk are quoted after the call
-        areaServed: [
+        areaServed: page.areaServed ?? [
           { '@type': 'Country', name: 'United Kingdom' },
           { '@type': 'Place', name: 'Worldwide' },
         ],

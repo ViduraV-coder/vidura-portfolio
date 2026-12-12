@@ -1,4 +1,4 @@
-// the three service pages (/charities, /small-business-websites, /online-shops): their words, prices and
+// the service pages (/charities, /small-business-websites, /online-shops, /web-developer-london): their words, prices and
 // which projects they show. prices and project details come from site.js and work.js, so a change there
 // shows up here too. the pages are built once into plain html (scripts/prerender.mjs) and run no script
 import { CHARITY_MAIL, CHARITY_OFF, COPY, SITE } from './site';
@@ -193,10 +193,63 @@ const onlineShops = {
   mail: { href: `mailto:${SITE.email}`, label: 'Email me instead' },
 };
 
+// for people searching for a developer in london: every package, and the london client
+const london = {
+  key: 'london',
+  path: '/web-developer-london',
+  theme: 'biz',
+  title: 'Web developer in London · Vidura Vishwanath',
+  description:
+    'Freelance web developer in London building websites and online shops for small businesses and charities. Meet in person or by video call. Fixed prices from £500.',
+  serviceName: 'Web developer in London',
+  label: 'Services - London',
+  heading: ['A web developer in ', 'London'],
+  line: 'Close enough for a coffee, happy on a call.',
+  intro:
+    "I'm a freelance web developer in London. I build websites for small businesses, charities and online shops, and I build every site myself. We can meet in person in London or talk by video call, whichever suits you.",
+  badge: `Fixed prices from £500`,
+  setting: 'Golden hour on a London canal',
+  // london first, then the uk, then anywhere
+  areaServed: [
+    { '@type': 'City', name: 'London' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Place', name: 'Worldwide' },
+  ],
+  whatTitle: 'What you get',
+  what: [
+    ['Meet in person or by video', 'A coffee in London or a call, whichever suits you.'],
+    ['One person, start to finish', 'You talk to the person who builds your site.'],
+    ['Sites that bring in work', 'Enquiry and booking forms, straight to your inbox.'],
+    ['Online shops', 'Shopify or WooCommerce, with products you add yourself.'],
+    ['Works on every phone', 'Built for phones first, then tablets and desktops.'],
+    ['Easy to find on Google', 'Basic SEO, so people nearby can find you.'],
+  ],
+  pricesTitle: 'Prices',
+  // the "like ..." lines name projects outside london, so they stay off this page
+  packages: [STARTER, BUSINESS, SHOP].map((k) => ({ ...k, like: undefined })),
+  priceNote: `Charities and volunteer groups get ${CHARITY_OFF}% off every package. Care plan ${carePlan.price}: updates, backups, security checks and up to 1 hour of changes. ${NOTE}`,
+  workTitle: 'A London site I have built',
+  work: [project('willpower')],
+  faq: [
+    {
+      q: 'Can we meet in person?',
+      a: "Yes, if you're in or near London. We can meet for a coffee to talk it through, or do it all by video call if that's easier.",
+    },
+    faq('How long does a site take?'),
+    faq('What do you need from me?'),
+    faq('Can I change things myself?'),
+    faq('What does hosting cost?'),
+    ...WORLD(false),
+  ],
+  ctaTitle: ['Tell me about your ', 'project'],
+  ctaText: "Tell me what you need, and we'll work out a fixed price, over a coffee or on a call.",
+  mail: { href: `mailto:${SITE.email}`, label: 'Email me instead' },
+};
+
 // the browser bar colour on phones, the page's own background (service.css)
 const THEME_COLOR = { char: '#1E1030', biz: '#0C1530', shop: '#06171C' };
 
-export const SERVICE_PAGES = [charities, smallBusiness, onlineShops].map((p) => ({
+export const SERVICE_PAGES = [charities, smallBusiness, onlineShops, london].map((p) => ({
   ...p,
   themeColor: THEME_COLOR[p.theme],
   url: `${ORIGIN}${p.path}`,
