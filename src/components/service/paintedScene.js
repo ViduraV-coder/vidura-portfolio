@@ -216,8 +216,16 @@ function layers(key) {
     );
   }
   if (s.shine) {
-    const m = `linear-gradient(180deg, transparent ${py(s.shine.top - 20)}, #000 ${py(s.shine.top + 60)})`;
-    out.push(`<i class="ph-copy ph-shine" style="-webkit-mask-image:${m};mask-image:${m}"></i>`);
+    // the wet street catching the light: a strip of the painting below y0, brightened ahead of time
+    // (img/services/painted/*-shine.webp), fading in over its top 80px
+    const y0 = s.shine.top - 20;
+    const fadeIn = `${+((80 / (H - y0)) * 100).toFixed(2)}%`;
+    const m = `linear-gradient(180deg, transparent, #000 ${fadeIn})`;
+    // the strip moves by the same 0.35% of the painting's height as before, given as a share of the strip
+    const shy = `${+((0.35 * H) / (H - y0)).toFixed(3)}%`;
+    out.push(
+      `<i class="ph-shine" style="left:0;top:${py(y0)};width:100%;height:${py(H - y0)};--shy:${shy};-webkit-mask-image:${m};mask-image:${m}"></i>`,
+    );
   }
   for (const [x, y, d] of s.ripples || []) {
     out.push(`<i class="ph-ripple" style="left:${px(x)};top:${py(y)};animation-delay:${d}s"></i>`);
@@ -234,11 +242,15 @@ function layers(key) {
   return out.join('');
 }
 
-// the whole stage: art is the painting's url, parts the url of its sheet of cut-out pieces
-export function paintedStage(key, art, parts) {
+// the whole stage: art is the painting's url, parts the url of its sheet of cut-out pieces, shine the
+// brightened street strip (only for scenes with a shine)
+export function paintedStage(key, art, parts, shine) {
   const s = HERO_SCENES[key];
   if (!s) throw new Error(`no painted scene for ${key}`);
-  const style = `--fx:${s.fx};--fxPhone:${s.fxPhone};--art:url(${art});--parts:url(${parts})`;
+  if (s.shine && !shine) throw new Error(`${key} has a shine but no shine picture`);
+  const style =
+    `--fx:${s.fx};--fxPhone:${s.fxPhone};--art:url(${art});--parts:url(${parts})` +
+    (shine ? `;--shine:url(${shine})` : '');
   return (
     `<div class="ph-stage" style="${style}">` +
     `<img class="ph-img" src="${art}" alt="" width="${W}" height="${H}" fetchpriority="high">` +

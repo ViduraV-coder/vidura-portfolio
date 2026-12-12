@@ -312,8 +312,10 @@ body {
   filter: blur(8px);
   animation: phFog var(--d) ease-in-out infinite alternate;
 }
+/* the brightening is baked into the strip's picture: a css filter on a copy this big took half a second
+   to draw on a slow phone */
 .ph-shine {
-  filter: brightness(1.6) contrast(1.5) saturate(1.2);
+  background: var(--shine) 0 0 / 100% 100% no-repeat;
   mix-blend-mode: screen;
   animation: phShine 3.8s ease-in-out infinite;
 }
@@ -1216,7 +1218,7 @@ body {
   }
   50% {
     opacity: 0.32;
-    transform: translateY(0.35%);
+    transform: translateY(var(--shy, 0.35%));
   }
 }
 @keyframes phRipple {

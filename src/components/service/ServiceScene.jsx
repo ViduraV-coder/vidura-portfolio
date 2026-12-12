@@ -12,10 +12,10 @@ const GROUNDS = import.meta.glob('../../assets/img/services/*-ground-*.webp', {
   import: 'default',
 });
 
-function painted(name) {
+function painted(name, optional = false) {
   const hit = Object.entries(PAINTED).find(([path]) => path.endsWith(`/${name}.webp`));
-  if (!hit) throw new Error(`no painting called ${name}`);
-  return hit[1];
+  if (!hit && !optional) throw new Error(`no painting called ${name}`);
+  return hit?.[1];
 }
 
 function srcset(name) {
@@ -35,19 +35,24 @@ function srcset(name) {
 }
 
 export function scenePictures(key) {
-  return { art: painted(key), parts: painted(`${key}-parts`), ground: srcset(`${key}-ground`) };
+  return {
+    art: painted(key),
+    parts: painted(`${key}-parts`),
+    shine: painted(`${key}-shine`, true),
+    ground: srcset(`${key}-ground`),
+  };
 }
 
 // the hero painting and everything that moves on it (paintedScene.js). the stage keeps the painting's
 // shape and covers the hero from the bottom up, so the moving parts stay on the spots they were cut from
 export function SceneHero({ page }) {
-  const { art, parts } = scenePictures(page.key);
+  const { art, parts, shine } = scenePictures(page.key);
   return (
     <div className="sv-scene" aria-hidden="true">
       <div
         className="ph-holder"
         // fixed markup made at build time from data/heroScenes.js, no user input in it
-        dangerouslySetInnerHTML={{ __html: paintedStage(page.key, art, parts) }}
+        dangerouslySetInnerHTML={{ __html: paintedStage(page.key, art, parts, shine) }}
       />
       <div className="sv-scrim" />
     </div>
