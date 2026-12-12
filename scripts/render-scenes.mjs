@@ -1,13 +1,15 @@
 /* global document -- the page.evaluate callbacks run in the browser */
-// turns the painted service-page scenes in art/services/*.svg into the webp pictures the pages use
-// (src/assets/img/services/). the svgs are the source: edit one, then run this again.
+// turns the painted strips under the service pages' closing panels (art/services/*-ground.svg) into the
+// webp pictures the pages use (src/assets/img/services/). the svgs are the source: edit one, then run
+// this again. the hero paintings are no longer drawn from svg: they are painted pictures in
+// src/assets/img/services/painted (see components/service/paintedScene.js); the old hero svgs stay in
+// art/services for reference and are skipped here.
 //
 //   PUPPETEER=path/to/puppeteer-core CHROME=path/to/chrome node scripts/render-scenes.mjs
 //
 // puppeteer is not a dependency of the site, point PUPPETEER at any copy of puppeteer-core. the svgs use
 // heavy filters (brush strokes, paper texture), far too slow to draw live on a phone, so they are drawn
-// once here. the bits that move (lanterns, fireflies, ripples, steam, rain) are left out of the svgs and
-// drawn by the page on top (src/data/servicePages.js)
+// once here.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -23,12 +25,8 @@ const out = resolve('src/assets/img/services');
 const fonts = resolve('src/assets/fonts');
 mkdirSync(out, { recursive: true });
 
-// widths to make. scenes are 1440 x 900 and cover the hero, so a 1440px screen shows them ~1730px wide
-// and a 4k screen (zoomed 2.66, see service.css) ~3840. phones get the middle half only (x 360-1080),
-// which is all they ever show. grounds are the 1440 x 300 strips under the closing panel
+// widths to make: grounds are the 1440 x 300 strips under the closing panel
 const SIZES = {
-  scene: { widths: [1280, 1920, 2560, 3840], clip: { x: 0, width: 1440 } },
-  phone: { widths: [720, 1080, 1440], clip: { x: 360, width: 720 } },
   ground: { widths: [1440, 2880, 3840], clip: { x: 0, width: 1440 } },
 };
 const QUALITY = 80;
@@ -44,9 +42,8 @@ const css =
 const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new' });
 const made = [];
 try {
-  for (const file of readdirSync(src).filter((f) => f.endsWith('.svg'))) {
+  for (const file of readdirSync(src).filter((f) => f.endsWith('-ground.svg'))) {
     const name = file.replace('.svg', '');
-    const ground = name.endsWith('-ground');
     const svg = readFileSync(resolve(src, file), 'utf8');
     const height = Number(/viewBox="0 0 1440 (\d+)"/.exec(svg)[1]);
     const html = `<!doctype html><html><head><base href="${pathToFileURL(src).href}/"><style>${css}</style></head><body>${svg.replace('<svg ', '<svg width="1440" height="' + height + '" ')}</body></html>`;
@@ -56,7 +53,7 @@ try {
     const pageFile = resolve(tmpdir(), `render-scene-${name}.html`);
     writeFileSync(pageFile, html);
 
-    for (const kind of ground ? ['ground'] : ['scene', 'phone']) {
+    for (const kind of ['ground']) {
       const { widths, clip } = SIZES[kind];
       for (const width of widths) {
         const scale = width / clip.width;
@@ -88,8 +85,7 @@ try {
           clip: { x: clip.x, y: 0, width: clip.width, height },
         });
         await page.close();
-        const base = ground ? name : kind === 'phone' ? `${name}-phone` : name;
-        const outFile = `${base}-${width}.webp`;
+        const outFile = `${name}-${width}.webp`;
         writeFileSync(resolve(out, outFile), buffer);
         made.push(`${outFile} ${Math.round(buffer.length / 1024)} KB`);
       }

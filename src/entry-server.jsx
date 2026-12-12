@@ -1,7 +1,7 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
 import ServicePage from './components/service/ServicePage';
-import { PHONE_SIZES, SCENE_SIZES, scenePictures } from './components/service/ServiceScene';
+import { scenePictures } from './components/service/ServiceScene';
 import { SERVICE_PAGES } from './data/servicePages';
 
 // used only at build time (scripts/prerender.mjs): the page is rendered to html once, so the hero and the
@@ -19,6 +19,5 @@ export function renderService(key, imageSize) {
   return {
     html: renderToStaticMarkup(<ServicePage page={page} imageSize={imageSize} />),
     pictures: scenePictures(key),
-    sizes: { full: SCENE_SIZES, phone: PHONE_SIZES },
   };
 }

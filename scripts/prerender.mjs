@@ -46,7 +46,7 @@ function builtFile(url) {
   throw new Error(`${url} was not built`);
 }
 
-function serviceHead(page, pictures, sizes) {
+function serviceHead(page, pictures) {
   const image = 'https://viduvish.dev/og.jpg';
   const ld = {
     '@context': 'https://schema.org',
@@ -88,9 +88,9 @@ function serviceHead(page, pictures, sizes) {
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    // the painting is the biggest thing on screen, so it is asked for before the css is read
-    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${pictures.full.srcSet}" imagesizes="${sizes.full}" media="(min-width: 701px)" />`,
-    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${pictures.phone.srcSet}" imagesizes="${sizes.phone}" media="(max-width: 700px)" />`,
+    // the painting is the biggest thing on screen, so it is asked for before the css is read. one size
+    // for every screen, and the moving parts and copies on it reuse the same file
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="${pictures.art}" />`,
     `<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>`,
   ];
   return tags.join('\n    ');
@@ -125,11 +125,11 @@ try {
   const copied = new Set();
 
   for (const p of server.SERVICE_PAGES) {
-    const { html: body, pictures, sizes } = server.renderService(p.key, imageSize);
-    for (const must of [p.heading[1], 'sv-paint', 'sv-foot', p.packages[0].name]) {
+    const { html: body, pictures } = server.renderService(p.key, imageSize);
+    for (const must of [p.heading[1], 'ph-img', 'ph-cut', 'sv-foot', p.packages[0].name]) {
       if (!body.includes(must)) throw new Error(`${p.file} is missing "${must}"`);
     }
-    const head = serviceHead(p, pictures, sizes);
+    const head = serviceHead(p, pictures);
     const full = template
       .replace(/\s*<!-- template[\s\S]*?-->/, '')
       .replace('<!--service-head-->', head)
